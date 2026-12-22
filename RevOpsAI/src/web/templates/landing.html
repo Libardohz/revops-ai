@@ -240,6 +240,27 @@
     .product-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; margin-top: auto; padding-top: 0.5rem; }
 
     .product-revops { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
+    .rf-preview {
+      background: var(--color-paper-2); border-left: 1px solid var(--color-rule);
+      padding: clamp(2rem, 4vw, 3.5rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem;
+    }
+    .rf-flow { display: grid; gap: 0.9rem; }
+    .rf-step {
+      display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.9rem; align-items: start;
+      padding: 1rem 1.1rem; background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: 2px;
+    }
+    .rf-step-num { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--color-accent); font-weight: 600; padding-top: 0.15rem; }
+    .rf-step strong { display: block; font-size: 0.95rem; color: var(--color-ink); margin-bottom: 0.2rem; }
+    .rf-step p { font-size: var(--fs-small); color: var(--color-muted); line-height: 1.5; margin: 0; }
+    .rf-ticket-mini {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      padding: 1rem 1.15rem; background: #0c0d0c; color: #f4f2eb; border: 1px solid var(--color-rule-strong); border-radius: 2px;
+      font-family: var(--font-mono); font-size: var(--fs-micro);
+    }
+    .rf-ticket-mini .rf-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem; color: var(--color-accent); font-weight: 600;
+    }
+    .rf-ticket-mini .rf-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); }
     .diag { background: var(--color-paper-2); border-left: 1px solid var(--color-rule); padding: clamp(2rem, 4vw, 3.5rem); display: flex; flex-direction: column; gap: 1.25rem; }
     .diag-title { font-family: var(--font-display); font-stretch: 108%; font-weight: 600; font-size: 1.25rem; line-height: 1.3; }
     .diag-sub { font-size: var(--fs-small); color: var(--color-muted); margin-top: -0.6rem; }
@@ -412,7 +433,7 @@
       .product, .product-revops { grid-template-columns: minmax(0, 1fr); }
       .product-media { min-height: 300px; }
       .product-media::after { background: linear-gradient(180deg, transparent 50%, var(--color-paper)); }
-      .diag { border-left: 0; border-top: 1px solid var(--color-rule); }
+      .diag, .rf-preview { border-left: 0; border-top: 1px solid var(--color-rule); }
       .stack-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
       .stack-outcome { grid-column: 2; }
       .models { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
@@ -499,8 +520,8 @@
             <span class="kicker">Ingeniería de software · Montería, Colombia</span>
             <h1 class="hero-title">Construimos el software que <span class="hl">mueve</span> tu operación.</h1>
             <p class="hero-lead">
-              <strong>hzSaaS</strong> es una firma de ingeniería. Operamos dos productos SaaS propios en producción —
-              <strong>GymSaaS Enterprise</strong> y <strong>RevOps AI</strong>— y diseñamos plataformas, agentes de IA
+              <strong>hzSaaS</strong> es una firma de ingeniería. Operamos tres productos SaaS propios en producción —
+              <strong>GymSaaS Enterprise</strong>, <strong>RevOps AI</strong> y <strong>ReservaFlow</strong>— y diseñamos plataformas, agentes de IA
               e integraciones de pagos y hardware a la medida de cada empresa.
             </p>
             <div class="hero-ctas">
@@ -514,7 +535,7 @@
               <span class="division-num">/01</span>
               <div>
                 <h3>Productos SaaS propios</h3>
-                <p>GymSaaS para centros deportivos y RevOps AI para prospección B2B, listos para activar.</p>
+                <p>GymSaaS para centros deportivos, RevOps AI para prospección B2B y ReservaFlow para agendamiento por WhatsApp.</p>
               </div>
             </div>
             <div class="division">
@@ -535,7 +556,7 @@
         </div>
 
         <div class="facts" aria-label="hzSaaS en cifras">
-          <div class="fact"><div class="fact-val">2</div><div class="fact-label">Productos SaaS propios operando en producción</div></div>
+          <div class="fact"><div class="fact-val">3</div><div class="fact-label">Productos SaaS propios operando en producción</div></div>
           <div class="fact"><div class="fact-val">9</div><div class="fact-label">Agentes especializados en el motor RevOps AI</div></div>
           <div class="fact"><div class="fact-val">&lt;150<small style="font-size:0.45em;margin-left:0.15em;">ms</small></div><div class="fact-label">Validación de acceso en torniquetes y biometría</div></div>
           <div class="fact"><div class="fact-val">5</div><div class="fact-label">Industrias con configuración dedicada</div></div>
@@ -549,7 +570,7 @@
         <div class="section-head">
           <div>
             <span class="kicker"><b>/01</b> Productos propios</span>
-            <h2 class="h2">Dos plataformas que diseñamos, operamos y <span class="hl">mantenemos</span> nosotros.</h2>
+            <h2 class="h2">Tres plataformas que diseñamos, operamos y <span class="hl">mantenemos</span> nosotros.</h2>
           </div>
           <p class="section-lead">No son maquetas: son sistemas en la nube con clientes, pagos y hardware conectados. Puedes activarlos en tu empresa con acompañamiento directo de nuestro equipo.</p>
         </div>
@@ -638,6 +659,59 @@
                 </div>
                 <div id="res-copy-box" class="diag-copy"></div>
                 <a id="res-wa-link" href="https://wa.me/573135108101" target="_blank" rel="noopener" class="btn btn-line">Implementarlo en mi empresa <span class="arr">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ReservaFlow -->
+          <article class="product product-revops">
+            <div class="product-body">
+              <div class="product-tag"><span>PRODUCTO 03 · reservas.hzsaas.com</span><span class="live">En producción</span></div>
+              <h3>ReservaFlow</h3>
+              <p class="product-copy">Sistema multi-negocio de agendamiento editorial conectado a WhatsApp: tus clientes eligen servicio y horario sin crear cuentas, confirman en un toque y reciben su ticket visual <code>#confirmada</code> al instante.</p>
+              <dl class="spec-list">
+                <div><dt>Canal</dt><dd>WhatsApp + Web App móvil</dd></div>
+                <div><dt>Comprobante</dt><dd>Ticket PNG + recordatorio 2 h</dd></div>
+                <div><dt>Anticancelación</dt><dd>Bloqueo automático &lt; 60 min</dd></div>
+                <div><dt>Modalidades</dt><dd>Manos Libres o Control Pro</dd></div>
+              </dl>
+              <div class="product-actions">
+                <a href="https://reservas.hzsaas.com" target="_blank" rel="noopener" class="btn btn-primary">Ir a reservas.hzsaas.com <span class="arr">↗</span></a>
+                <a href="https://reservas.hzsaas.com/simulador" target="_blank" rel="noopener" class="btn-text btn">Probar simulador en vivo</a>
+              </div>
+            </div>
+
+            <div class="rf-preview" aria-label="Flujo de agendamiento de ReservaFlow">
+              <div>
+                <div class="diag-title">Del mensaje al turno confirmado en 30 segundos</div>
+                <p class="diag-sub" style="margin-top:0.35rem;">Adaptable a barberías, clínicas, spas, canchas deportivas, talleres o cualquier negocio por citas.</p>
+              </div>
+              <div class="rf-flow">
+                <div class="rf-step">
+                  <span class="rf-step-num">/01</span>
+                  <div>
+                    <strong>Saludo y enlace mágico por WhatsApp</strong>
+                    <p>El cliente escribe a tu WhatsApp y recibe su enlace pre-autenticado sin contraseñas ni formularios largos.</p>
+                  </div>
+                </div>
+                <div class="rf-step">
+                  <span class="rf-step-num">/02</span>
+                  <div>
+                    <strong>Agenda en tiempo real con identidad del local</strong>
+                    <p>Elige especialista, servicio y horario libre con protección atómica contra dobles reservas.</p>
+                  </div>
+                </div>
+                <div class="rf-step">
+                  <span class="rf-step-num">/03</span>
+                  <div>
+                    <strong>Ticket visual y control operativo</strong>
+                    <p>Emisión automática de tarjeta PNG, recordatorio 2 horas antes y portal de recepción opcional con PIN.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="rf-ticket-mini">
+                <span class="rf-badge">#confirmada · Ticket automático</span>
+                <span>reservas.hzsaas.com</span>
               </div>
             </div>
           </article>
@@ -940,7 +1014,7 @@ Comunicación comercial B2B conforme a la Ley 1581 de 2012. Responda BAJA para e
         <div>
           <details class="faq-item" open>
             <summary>¿Qué hace hzSaaS y en qué se diferencia de una agencia?</summary>
-            <div class="faq-answer">Somos una empresa de ingeniería de software, no una agencia de marketing. Construimos y operamos sistemas reales en producción: nuestro ERP para centros deportivos (<strong>GymSaaS</strong>), nuestro motor de prospección B2B (<strong>RevOps AI</strong>) y plataformas e integraciones a medida.</div>
+            <div class="faq-answer">Somos una empresa de ingeniería de software, no una agencia de marketing. Construimos y operamos sistemas reales en producción: nuestro ERP para centros deportivos (<strong>GymSaaS</strong>), nuestro motor de prospección B2B (<strong>RevOps AI</strong>), nuestra plataforma de agendamiento por WhatsApp (<a href="https://reservas.hzsaas.com" target="_blank" rel="noopener"><strong>ReservaFlow</strong></a>) y soluciones a medida.</div>
           </details>
           <details class="faq-item">
             <summary>¿Debo cambiar mis servidores para usar RevOps AI?</summary>
@@ -983,6 +1057,7 @@ Comunicación comercial B2B conforme a la Ley 1581 de 2012. Responda BAJA para e
           <h4>Productos</h4>
           <ul>
             <li><a href="https://gym.hzsaas.com" target="_blank" rel="noopener">GymSaaS Enterprise</a></li>
+            <li><a href="https://reservas.hzsaas.com" target="_blank" rel="noopener">ReservaFlow · Agendamiento</a></li>
             <li><a href="/login">Consola RevOps AI</a></li>
             <li><a href="#diagnostico-vivo">Diagnóstico en vivo</a></li>
           </ul>
