@@ -118,7 +118,7 @@
     }
     .h2 {
       font-family: var(--font-display); font-stretch: 112%; font-weight: 700;
-      font-size: var(--fs-h2); line-height: 1.04; letter-spacing: -0.025em;
+      font-size: var(--fs-h2); line-height: 1.08; letter-spacing: -0.025em;
       color: var(--b-ink); overflow-wrap: anywhere; min-width: 0; text-wrap: balance;
     }
     .h2 .hl { color: var(--b-accent); }
@@ -128,24 +128,31 @@
     .btn {
       position: relative; overflow: hidden;
       display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
-      min-height: 3rem; padding: 0.8rem 1.4rem; border-radius: 2px;
+      min-height: 3rem; padding: 0.8rem 1.45rem; border-radius: 8px;
       font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600; line-height: 1;
       white-space: nowrap; cursor: pointer; border: 1px solid transparent;
-      transition: background-color 140ms var(--ease-spring), border-color 140ms var(--ease-spring),
-                  color 140ms var(--ease-spring), transform 120ms var(--ease-spring), box-shadow 160ms var(--ease-spring);
+      transition: background-color 180ms var(--ease-spring), border-color 180ms var(--ease-spring),
+                  color 180ms var(--ease-spring), transform 160ms var(--ease-spring), box-shadow 200ms var(--ease-spring);
     }
     .btn:active { transform: translateY(1px) scale(0.985); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-    .btn .arr { transition: transform 160ms var(--ease-spring); }
+    .btn .arr { transition: transform 180ms var(--ease-spring); }
     .btn:hover .arr { transform: translateX(3px); }
 
     .btn-primary {
       background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent);
-      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.24);
+      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.28), 0 8px 22px -12px oklch(from var(--color-accent) l c h / 0.55);
     }
+    .btn-primary::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(115deg, transparent 25%, oklch(1 0 0 / 0.22) 50%, transparent 75%);
+      transform: translateX(-130%); transition: transform 520ms var(--ease-spring);
+    }
+    .btn-primary:hover::before { transform: translateX(130%); }
     .btn-primary:hover {
       background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper);
       transform: translateY(-1px);
+      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.16), 0 12px 28px -14px oklch(0 0 0 / 0.5);
     }
     .band-bone .btn-primary:hover { background: var(--color-graphite); border-color: var(--color-graphite); color: var(--color-bone); }
     .band-bone .product .btn-primary:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
@@ -169,7 +176,7 @@
     @supports not (color: oklch(from red l c h)) { .site-header { background: var(--color-paper); } }
     .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
     .brand { display: inline-flex; align-items: center; gap: 0.8rem; flex-shrink: 0; }
-    .brand img { width: 40px; height: 40px; border-radius: 3px; object-fit: cover; }
+    .brand img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; border: 1px solid var(--color-rule-strong); }
     .brand-word { font-family: var(--font-display); font-stretch: 115%; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1; }
     .brand-word span { color: var(--color-accent); }
 
@@ -183,42 +190,50 @@
     .nav-menu { display: none; position: relative; }
     .nav-menu summary {
       list-style: none; cursor: pointer; font-family: var(--font-mono); font-size: var(--fs-micro);
-      text-transform: uppercase; letter-spacing: 0.06em; padding: 0.7rem 1rem; border: 1px solid var(--color-rule-strong); border-radius: 2px;
+      text-transform: uppercase; letter-spacing: 0.06em; padding: 0.7rem 1rem; border: 1px solid var(--color-rule-strong); border-radius: 8px;
     }
     .nav-menu summary::-webkit-details-marker { display: none; }
     .nav-menu[open] summary { border-color: var(--color-accent); }
     .nav-menu-panel {
-      position: absolute; right: 0; top: calc(100% + 0.6rem); min-width: 240px;
+      position: absolute; right: 0; top: calc(100% + 0.6rem); min-width: 240px; border-radius: 10px;
       background: var(--color-paper-2); border: 1px solid var(--color-rule-strong); padding: 0.5rem; display: grid;
+      box-shadow: 0 20px 44px -16px oklch(0 0 0 / 0.55);
     }
-    .nav-menu-panel a { padding: 0.8rem 0.9rem; font-size: var(--fs-small); color: var(--color-neutral); white-space: nowrap; }
+    .nav-menu-panel a { padding: 0.8rem 0.9rem; font-size: var(--fs-small); color: var(--color-neutral); white-space: nowrap; border-radius: 6px; }
     .nav-menu-panel a:hover { color: var(--color-ink); background: var(--color-paper-3); }
 
     /* ---------- Hero ---------- */
     .hero { position: relative; overflow: hidden; padding: clamp(4.5rem, 3rem + 6vw, 8.5rem) 0 0; }
+    .hero::before {
+      content: ""; position: absolute; top: -18%; right: -6%; width: 52vw; height: 52vw; max-width: 680px; max-height: 680px;
+      background: radial-gradient(circle, oklch(from var(--color-accent) l c h / 0.11) 0%, transparent 68%);
+      pointer-events: none;
+    }
     .hero::after {
-      /* the shield diagonal, cut through the hero */
-      content: ""; position: absolute; top: -10%; right: clamp(-12rem, -8vw, -4rem);
-      width: clamp(4rem, 7vw, 7.5rem); height: 130%;
-      background: var(--color-accent); transform: skewX(-34deg); opacity: 0.9; pointer-events: none;
+      /* subtle architectural shield diagonal */
+      content: ""; position: absolute; top: -12%; right: clamp(-10rem, -6vw, -2rem);
+      width: clamp(4.5rem, 7vw, 7.5rem); height: 135%;
+      background: linear-gradient(180deg, oklch(from var(--color-accent) l c h / 0.24), oklch(from var(--color-accent) l c h / 0.04));
+      border-left: 1px solid oklch(from var(--color-accent) l c h / 0.25);
+      transform: skewX(-34deg); pointer-events: none;
     }
     .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr); gap: clamp(2rem, 5vw, 6rem); align-items: end; }
     .hero-title {
-      font-family: var(--font-display); font-stretch: 115%; font-weight: 800;
-      font-size: var(--fs-hero); line-height: 0.98; letter-spacing: -0.035em;
-      overflow-wrap: anywhere; min-width: 0; text-wrap: balance; margin-bottom: 2rem;
+      font-family: var(--font-display); font-stretch: 112%; font-weight: 800;
+      font-size: var(--fs-hero); line-height: 1.03; letter-spacing: -0.032em;
+      overflow-wrap: anywhere; min-width: 0; text-wrap: balance; margin-bottom: 1.85rem;
     }
     .hero-title .hl { color: var(--color-accent); }
-    .hero-lead { font-size: var(--fs-lead); color: var(--color-neutral); max-width: 54ch; line-height: 1.6; margin-bottom: 2.5rem; }
+    .hero-lead { font-size: var(--fs-lead); color: var(--color-neutral); max-width: 54ch; line-height: 1.65; margin-bottom: 2.25rem; }
     .hero-lead strong { color: var(--color-ink); }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
 
     .hero-divisions {
-      border: 1px solid var(--color-rule); border-top: 1px solid var(--color-rule-strong); border-radius: 3px;
-      padding: 0.25rem 1.5rem;
-      background: oklch(from var(--color-paper) l c h / 0.88);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06);
+      border: 1px solid var(--color-rule); border-top: 1px solid var(--color-rule-strong); border-radius: 14px;
+      padding: 0.35rem 1.6rem;
+      background: oklch(from var(--color-paper-2) l c h / 0.82);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 22px 48px -28px oklch(0 0 0 / 0.55);
     }
     .division { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: 1rem; padding: 1.35rem 0; border-bottom: 1px solid var(--color-rule); }
     .division:last-child { border-bottom: 0; }
@@ -234,7 +249,7 @@
     .fact-label { font-size: var(--fs-small); color: var(--color-neutral); line-height: 1.45; max-width: 24ch; }
 
     /* ---------- Products ---------- */
-    .bento-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .bento-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
     .product {
       --b-bg: var(--color-paper);
       --b-raise: var(--color-paper-2);
@@ -245,12 +260,12 @@
       --b-line-2: var(--color-rule-strong);
       --b-accent: var(--color-accent);
       display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      background: var(--color-paper); color: var(--color-ink); border-radius: 3px; overflow: hidden;
+      background: var(--color-paper); color: var(--color-ink); border-radius: 14px; overflow: hidden;
       border: 1px solid var(--color-rule);
-      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.07), 0 18px 40px -28px oklch(0 0 0 / 0.45);
-      transition: border-color 180ms var(--ease-spring);
+      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 24px 48px -32px oklch(0 0 0 / 0.45);
+      transition: border-color 200ms var(--ease-spring), transform 260ms var(--ease-spring), box-shadow 260ms var(--ease-spring);
     }
-    .product:hover { border-color: var(--color-rule-strong); }
+    .product:hover { border-color: var(--color-rule-strong); transform: translateY(-2px); box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1), 0 28px 54px -30px oklch(0 0 0 / 0.52); }
     .product-media { position: relative; min-height: 420px; }
     .product-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease-spring); }
     .product:hover .product-media img { transform: scale(1.02); }
@@ -278,18 +293,18 @@
     .rf-flow { display: grid; gap: 0.9rem; }
     .rf-step {
       display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.9rem; align-items: start;
-      padding: 1rem 1.1rem; background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: 2px;
-      transition: border-color 140ms var(--ease-spring), transform 140ms var(--ease-spring);
+      padding: 1rem 1.15rem; background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: 10px;
+      transition: border-color 160ms var(--ease-spring), transform 160ms var(--ease-spring);
     }
-    .rf-step:hover { border-color: var(--color-rule-strong); transform: translateX(2px); }
+    .rf-step:hover { border-color: var(--color-rule-strong); transform: translateX(3px); }
     .rf-step-num { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--color-accent); font-weight: 600; padding-top: 0.15rem; }
     .rf-step strong { display: block; font-size: 0.95rem; color: var(--color-ink); margin-bottom: 0.2rem; }
     .rf-step p { font-size: var(--fs-small); color: var(--color-muted); line-height: 1.5; margin: 0; }
     .rf-ticket-mini {
       display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-      padding: 1rem 1.15rem; background: var(--color-paper); color: var(--color-ink); border: 1px solid var(--color-rule-strong); border-radius: 2px;
+      padding: 1rem 1.2rem; background: var(--color-paper); color: var(--color-ink); border: 1px solid var(--color-rule-strong); border-radius: 10px;
       font-family: var(--font-mono); font-size: var(--fs-micro);
-      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06);
+      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.07);
     }
     .rf-ticket-mini .rf-badge {
       display: inline-flex; align-items: center; gap: 0.45rem; color: var(--color-accent); font-weight: 600;
@@ -301,17 +316,17 @@
     .diag-presets { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .preset-chip {
       background: transparent; border: 1px solid var(--color-rule-strong); color: var(--color-neutral);
-      font-family: var(--font-mono); font-size: var(--fs-micro); padding: 0.45rem 0.8rem; border-radius: 2px; cursor: pointer;
-      transition: border-color 140ms var(--ease-spring), color 140ms var(--ease-spring);
+      font-family: var(--font-mono); font-size: var(--fs-micro); padding: 0.42rem 0.9rem; border-radius: 999px; cursor: pointer;
+      transition: border-color 150ms var(--ease-spring), color 150ms var(--ease-spring), background-color 150ms var(--ease-spring);
     }
-    .preset-chip:hover { border-color: var(--color-accent); color: var(--color-ink); }
+    .preset-chip:hover { border-color: var(--color-accent); color: var(--color-ink); background: oklch(from var(--color-accent) l c h / 0.09); }
     .diag-form { display: grid; gap: 0.75rem; }
     .field { display: grid; gap: 0.4rem; }
     .field label { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--color-muted); }
     .field input, .field select {
-      width: 100%; min-height: 3rem; padding: 0.75rem 0.9rem; background: var(--color-paper);
-      border: 1px solid var(--color-rule-strong); border-radius: 2px; color: var(--color-ink); font-size: 1rem; outline: none;
-      transition: border-color 140ms var(--ease-spring), box-shadow 140ms var(--ease-spring);
+      width: 100%; min-height: 3rem; padding: 0.75rem 0.95rem; background: var(--color-paper);
+      border: 1px solid var(--color-rule-strong); border-radius: 8px; color: var(--color-ink); font-size: 1rem; outline: none;
+      transition: border-color 150ms var(--ease-spring), box-shadow 150ms var(--ease-spring);
     }
     .field select {
       appearance: none; -webkit-appearance: none; padding-right: 2.5rem; cursor: pointer;
@@ -357,7 +372,8 @@
     .stack-name { font-family: var(--font-display); font-stretch: 108%; font-weight: 600; font-size: 1.3rem; line-height: 1.25; }
     .stack-desc { color: var(--b-ink-2); font-size: var(--fs-small); line-height: 1.65; margin-bottom: 1rem; }
     .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .tag { font-family: var(--font-mono); font-size: var(--fs-micro); padding: 0.3rem 0.65rem; border: 1px solid var(--b-line-2); border-radius: 2px; color: var(--b-ink); white-space: nowrap; }
+    .tag { font-family: var(--font-mono); font-size: var(--fs-micro); padding: 0.32rem 0.75rem; border: 1px solid var(--b-line-2); border-radius: 999px; color: var(--b-ink); white-space: nowrap; transition: border-color 150ms var(--ease-spring); }
+    .tag:hover { border-color: var(--b-accent); }
     .stack-outcome { font-size: var(--fs-small); color: var(--b-ink-2); border-left: 2px solid var(--color-accent); padding-left: 1rem; line-height: 1.55; align-self: start; }
     .stack-outcome strong { display: block; color: var(--b-ink); margin-bottom: 0.25rem; }
 
@@ -381,7 +397,7 @@
     .spec-table th { width: 34%; padding-right: 1.5rem; font-family: var(--font-mono); font-size: var(--fs-micro); font-weight: 500; color: var(--b-ink-3); }
     .spec-table td { font-size: var(--fs-small); color: var(--b-ink); line-height: 1.6; }
     .sample-label { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--b-ink-3); margin-bottom: 0.75rem; }
-    .sample-card { white-space: pre-wrap; background: var(--color-paper); color: var(--color-neutral); padding: 1.75rem; font-size: var(--fs-small); line-height: 1.7; border-radius: 3px; margin-bottom: 1.5rem; border-top: 3px solid var(--color-accent); }
+    .sample-card { white-space: pre-wrap; background: var(--color-paper); color: var(--color-neutral); padding: 1.75rem; font-size: var(--fs-small); line-height: 1.7; border-radius: 14px; margin-bottom: 1.5rem; border: 1px solid var(--color-rule); border-top: 3px solid var(--color-accent); box-shadow: 0 18px 36px -26px oklch(0 0 0 / 0.45); }
 
     /* ---------- ROI ---------- */
     .roi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
@@ -397,7 +413,7 @@
     .range::-moz-range-thumb { width: 16px; height: 16px; background: var(--color-accent); border: 3px solid var(--b-bg); border-radius: 50%; }
 
     .roi-out { display: flex; flex-direction: column; }
-    .roi-revenue { padding: 2rem; background: var(--color-accent); color: var(--color-accent-ink); border-radius: 3px; margin-bottom: 1.5rem; }
+    .roi-revenue { padding: 2.15rem; background: var(--color-accent); color: var(--color-accent-ink); border-radius: 14px; margin-bottom: 1.5rem; box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.28), 0 18px 38px -22px oklch(from var(--color-accent) l c h / 0.45); }
     .roi-revenue span { display: block; font-family: var(--font-mono); font-size: var(--fs-micro); margin-bottom: 0.75rem; }
     .roi-revenue div { font-family: var(--font-display); font-stretch: 110%; font-weight: 800; font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.2rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
     .roi-kpis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--b-line); margin-bottom: 1.5rem; }
@@ -422,9 +438,18 @@
     .step small { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--b-accent); }
 
     /* ---------- Engagement models ---------- */
-    .models { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr); gap: 1.25rem; align-items: stretch; }
-    .model { display: flex; flex-direction: column; gap: 1.25rem; padding: clamp(1.75rem, 3vw, 2.5rem); border: 1px solid var(--b-line); border-radius: 3px; background: var(--b-raise); }
-    .model.featured { background: var(--color-bone); color: var(--color-graphite); border-color: var(--color-bone); }
+    .models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: stretch; }
+    .model {
+      display: flex; flex-direction: column; gap: 1.25rem; padding: clamp(1.85rem, 3vw, 2.5rem);
+      border: 1px solid var(--b-line); border-radius: 14px; background: var(--b-raise);
+      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06);
+      transition: border-color 180ms var(--ease-spring), transform 220ms var(--ease-spring);
+    }
+    .model:hover { border-color: var(--b-line-2); transform: translateY(-2px); }
+    .model.featured {
+      background: var(--color-bone); color: var(--color-graphite); border-color: var(--color-bone);
+      box-shadow: 0 22px 46px -26px oklch(0 0 0 / 0.5);
+    }
     .model-tier { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--b-ink-3); }
     .model.featured .model-tier { color: var(--color-accent-deep); }
     .model h3 { font-family: var(--font-display); font-stretch: 112%; font-weight: 700; font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.02em; }
@@ -604,7 +629,7 @@
           <div class="fact"><div class="fact-val">3</div><div class="fact-label">Productos SaaS propios operando en producción</div></div>
           <div class="fact"><div class="fact-val">9</div><div class="fact-label">Agentes especializados en el motor RevOps AI</div></div>
           <div class="fact"><div class="fact-val">&lt;150<small style="font-size:0.45em;margin-left:0.15em;">ms</small></div><div class="fact-label">Validación de acceso en torniquetes y biometría</div></div>
-          <div class="fact"><div class="fact-val">5</div><div class="fact-label">Industrias con configuración dedicada</div></div>
+          <div class="fact"><div class="fact-val">6</div><div class="fact-label">Industrias con configuración dedicada</div></div>
         </div>
       </div>
     </section>
@@ -831,7 +856,7 @@
           <div><span class="stack-code">BACKEND</span><span class="stack-name">Servidores y microservicios</span></div>
           <div>
             <p class="stack-desc">Núcleos transaccionales con arquitectura hexagonal que separa la lógica de negocio de la infraestructura.</p>
-            <div class="tags"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">Python · FastAPI</span><span class="tag">REST y webhooks</span></div>
+            <div class="tags"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">Node.js</span><span class="tag">Python · FastAPI</span><span class="tag">REST y webhooks</span></div>
           </div>
           <p class="stack-outcome"><strong>Resultado</strong>Sistemas estables que crecen de una a cientos de sedes sin reescribirse.</p>
         </div>
@@ -858,7 +883,7 @@
           <div><span class="stack-code">DATOS · CLOUD</span><span class="stack-name">Persistencia, pagos y hardware</span></div>
           <div>
             <p class="stack-desc">Bases relacionales con aislamiento por organización, contenedores, TLS y conectores directos con pasarelas y biometría.</p>
-            <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">Wompi</span><span class="tag">Torniquetes QR</span></div>
+            <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">WhatsApp Cloud API</span><span class="tag">Wompi</span><span class="tag">Torniquetes QR</span></div>
           </div>
           <p class="stack-outcome"><strong>Resultado</strong>Trazabilidad completa de cada acción y recaudo seguro.</p>
         </div>
@@ -871,7 +896,7 @@
         <div class="section-head">
           <div>
             <span class="kicker"><b>/04</b> Soluciones por industria</span>
-            <h2 class="h2">Configurado para cinco industrias que conocemos a fondo.</h2>
+            <h2 class="h2">Configurado para seis industrias que conocemos a fondo.</h2>
           </div>
           <p class="section-lead">Elige un sector para ver qué problema resolvemos, con qué tecnología y un ejemplo de lo que produce el sistema.</p>
         </div>
@@ -882,6 +907,7 @@
           <button type="button" class="sector-tab-btn" data-sector-key="abogados" role="tab" aria-selected="false"><span class="sector-tab-code">03</span><span class="sector-tab-name">Firmas de abogados</span></button>
           <button type="button" class="sector-tab-btn" data-sector-key="turismo_medico" role="tab" aria-selected="false"><span class="sector-tab-code">04</span><span class="sector-tab-name">Turismo médico</span></button>
           <button type="button" class="sector-tab-btn" data-sector-key="gymsaas" role="tab" aria-selected="false"><span class="sector-tab-code">05</span><span class="sector-tab-name">Gimnasios</span></button>
+          <button type="button" class="sector-tab-btn" data-sector-key="reservaflow" role="tab" aria-selected="false"><span class="sector-tab-code">06</span><span class="sector-tab-name">Reservas y citas</span></button>
         </div>
 
         <div class="sector-grid">
@@ -991,7 +1017,7 @@ Comunicación comercial B2B conforme a la Ley 1581 de 2012. Responda BAJA para e
         <div class="section-head">
           <div>
             <span class="kicker"><b>/07</b> Modalidades</span>
-            <h2 class="h2">Tres formas de trabajar con nosotros.</h2>
+            <h2 class="h2">Cuatro formas de trabajar con nosotros.</h2>
           </div>
           <p class="section-lead">Elige según la etapa de tu negocio. Todas incluyen trato directo con el equipo que construye.</p>
         </div>
@@ -1013,7 +1039,7 @@ Comunicación comercial B2B conforme a la Ley 1581 de 2012. Responda BAJA para e
           </div>
 
           <div class="model featured">
-            <span class="model-tier">Licencia cloud</span>
+            <span class="model-tier">Licencia cloud · gym.hzsaas.com</span>
             <h3>GymSaaS Enterprise</h3>
             <p class="model-summary">Suscripción mensual o anual a gym.hzsaas.com para gimnasios, centros de entrenamiento y cadenas deportivas.</p>
             <ul class="checks">
@@ -1025,6 +1051,22 @@ Comunicación comercial B2B conforme a la Ley 1581 de 2012. Responda BAJA para e
             <div class="model-actions">
               <a href="https://gym.hzsaas.com" target="_blank" rel="noopener" class="btn btn-primary">Conocer GymSaaS <span class="arr">↗</span></a>
               <a href="https://wa.me/573135108101?text=Hola%20hzSaaS%2C%20quiero%20activar%20GymSaaS%20en%20mi%20centro%20deportivo." target="_blank" rel="noopener" class="btn btn-line">Hablar con un especialista</a>
+            </div>
+          </div>
+
+          <div class="model featured">
+            <span class="model-tier">Agendamiento WhatsApp · reservas.hzsaas.com</span>
+            <h3>ReservaFlow SaaS</h3>
+            <p class="model-summary">Agenda 24/7 para barberías, clínicas, spas, canchas y servicios por citas. Disponible en Plan Piloto Automático o Control Interno Pro.</p>
+            <ul class="checks">
+              <li>Enlace mágico por WhatsApp sin crear cuentas</li>
+              <li>Ticket visual #confirmada y recordatorio 2 h antes</li>
+              <li>Regla automática anticancelación (&lt; 60 min)</li>
+              <li>Portal de recepción con PIN, bloqueos y equipo</li>
+            </ul>
+            <div class="model-actions">
+              <a href="https://reservas.hzsaas.com" target="_blank" rel="noopener" class="btn btn-primary">Ir a reservas.hzsaas.com <span class="arr">↗</span></a>
+              <a href="https://reservas.hzsaas.com/simulador" target="_blank" rel="noopener" class="btn btn-line">Probar simulador interactivo</a>
             </div>
           </div>
 
@@ -1072,6 +1114,10 @@ Comunicación comercial B2B conforme a la Ley 1581 de 2012. Responda BAJA para e
           <details class="faq-item">
             <summary>¿GymSaaS funciona con biometría y medios de pago colombianos?</summary>
             <div class="faq-answer">Sí. <a href="https://gym.hzsaas.com" target="_blank" rel="noopener">GymSaaS Enterprise</a> se integra con cámaras faciales, huelleros, QR y torniquetes con validación en menos de 150 ms, e incluye Wompi para pagos por Nequi, Bancolombia, PSE y tarjetas.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo funciona ReservaFlow y qué plan me conviene?</summary>
+            <div class="faq-answer"><a href="https://reservas.hzsaas.com" target="_blank" rel="noopener">ReservaFlow</a> conecta tu WhatsApp con una agenda web personalizada para tu negocio: tus clientes reservan en 30 segundos sin crear cuentas, reciben ticket PNG <code>#confirmada</code>, recordatorio 2 horas antes y bloqueo automático si intentan cancelar a menos de 60 minutos. Puedes elegir <strong>Piloto Automático (Manos Libres)</strong> si solo quieres recibir alertas en tu WhatsApp, o <strong>Control Interno Pro</strong> si deseas portal de recepción con PIN, citas presenciales y edición de servicios y equipo. <a href="https://reservas.hzsaas.com/simulador" target="_blank" rel="noopener">Pruébalo en el simulador en vivo</a>.</div>
           </details>
           <details class="faq-item">
             <summary>¿También desarrollan software o agentes de IA a medida?</summary>
@@ -1194,6 +1240,17 @@ Comunicación comercial B2B conforme a la Ley 1581 de 2012. Responda BAJA para e
           sample: 'GymSaaS Enterprise — gym.hzsaas.com\n\n1. Control de acceso en menos de 150 ms: cámaras faciales, huelleros o torniquetes QR que solo abren a socios al día.\n\n2. Cobro automático con Wompi: tus afiliados pagan con Nequi, Bancolombia, PSE o tarjeta y la membresía se renueva al instante.\n\n3. Mostrador y auditoría: ventas de suplementos y bebidas, y cierre de caja por turno de recepción.',
           ctaText: 'Conocer GymSaaS',
           ctaHref: 'https://gym.hzsaas.com'
+        },
+        reservaflow: {
+          title: 'Barberías, spas, clínicas, canchas deportivas y negocios por citas',
+          ticket: 'Agenda 24/7 por WhatsApp sin llamadas ni apps para descargar',
+          signals: ['WhatsApp Cloud API', 'Ticket PNG #confirmada', 'Recordatorio 2 h antes', 'Anticancelación < 60 min', 'Portal con PIN'],
+          gaps: 'Citas perdidas por demora en responder WhatsApp, dobles reservas manuales en libreta y cancelaciones de último minuto que dejan horas vacías.',
+          scoring: 'ReservaFlow en producción en reservas.hzsaas.com con dos planes: Piloto Automático (Manos Libres) o Control Interno Pro.',
+          compliance: 'Consentimiento expreso Habeas Data (Ley 1581 de 2012) integrado antes de confirmar cada cita.',
+          sample: 'ReservaFlow — reservas.hzsaas.com\n\n1. El cliente escribe a tu WhatsApp y recibe su enlace mágico pre-autenticado sin contraseñas.\n\n2. Selecciona especialista, servicio y horario real (con bloqueo atómico contra dobles reservas) y confirma en un toque.\n\n3. Recibe su ticket visual #confirmada en PNG, recordatorio automático 2 horas antes y regla anticancelación (< 60 min) para proteger tu agenda.',
+          ctaText: 'Probar ReservaFlow',
+          ctaHref: 'https://reservas.hzsaas.com'
         }
       };
 
@@ -1207,7 +1264,7 @@ Comunicación comercial B2B conforme a la Ley 1581 de 2012. Responda BAJA para e
         elCta.textContent = text + ' ';
         var arr = document.createElement('span');
         arr.className = 'arr';
-        arr.textContent = href.indexOf('gym.hzsaas.com') !== -1 ? '↗' : '→';
+        arr.textContent = (href.indexOf('gym.hzsaas.com') !== -1 || href.indexOf('reservas.hzsaas.com') !== -1) ? '↗' : '→';
         elCta.appendChild(arr);
         elCta.href = href;
       }
@@ -1325,7 +1382,7 @@ Comunicación comercial B2B conforme a la Ley 1581 de 2012. Responda BAJA para e
 
       // 5. Subtle spring reveal on scroll (respecting prefers-reduced-motion)
       var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var revealTargets = document.querySelectorAll('.product, .service, .stack-row');
+      var revealTargets = document.querySelectorAll('.product, .service, .stack-row, .model');
       if (!reducedMotion && 'IntersectionObserver' in window && revealTargets.length) {
         var revealIo = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
