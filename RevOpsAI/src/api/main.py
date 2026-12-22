@@ -13,9 +13,9 @@ if _env_path.is_file() and "pytest" not in sys.modules:
     load_dotenv(_env_path)
 
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from RevOpsAI.src.api.routes import router, web_router
+from RevOpsAI.src.api.routes import router, web_router, verify_session_token
 from RevOpsAI.src.api.webhooks import webhook_router
 
 # Hide Swagger / OpenAPI endpoints in production unless explicitly enabled
@@ -31,16 +31,58 @@ app = FastAPI(
 )
 
 
+_PUBLIC_API_PREFIXES = (
+    "/api/v1/health",
+    "/api/v1/auth/",
+    "/api/v1/public/",
+    "/api/v1/webhooks/",
+    "/api/v1/cron/",
+    "/api/v1/sectors",
+    "/api/v1/static/",
+)
+
+
 @app.middleware("http")
 async def security_headers_middleware(request: Request, call_next):
-    """Apply strict enterprise security headers to prevent framing, sniffing, XSS, and data leaks."""
+    """Apply strict enterprise security headers and enforce session auth on internal APIs in production."""
+    path = request.url.path
+    enforce_api_auth = (
+        os.getenv("ENVIRONMENT", "").lower() == "production"
+        or os.getenv("DASHBOARD_AUTH_ENABLED", "false").lower() in ("true", "1", "yes")
+    )
+    if (
+        enforce_api_auth
+        and path.startswith("/api/v1/")
+        and not any(path == p.rstrip("/") or path.startswith(p) for p in _PUBLIC_API_PREFIXES)
+    ):
+        session_cookie = request.cookies.get("hzsaas_session")
+        if not verify_session_token(session_cookie):
+            return JSONResponse(
+                status_code=401,
+                content={"detail": "Sesión corporativa requerida para operar la consola."},
+            )
+
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
     response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains; preload"
-    response.headers["X-XSS-Protection"] = "1; mode=block"
+    response.headers["Cross-Origin-Opener-Policy"] = "same-origin"
+    response.headers["X-Permitted-Cross-Domain-Policies"] = "none"
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; "
+        "img-src 'self' data: https:; "
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+        "font-src 'self' data: https://fonts.gstatic.com; "
+        "script-src 'self' 'unsafe-inline'; "
+        "connect-src 'self'; "
+        "frame-ancestors 'none'; "
+        "base-uri 'self'; "
+        "form-action 'self'"
+    )
+    if path.startswith(("/dashboard", "/login", "/api/")):
+        response.headers["X-Robots-Tag"] = "noindex, nofollow"
     return response
 
 

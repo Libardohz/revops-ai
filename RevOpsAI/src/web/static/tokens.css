@@ -1,12 +1,3 @@
-/* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4
- *   - Palette derived from the official hzSaaS shield: carbon black, bone white, and the
- *     signature green diagonal. No slate/navy (hue 255) tint, no purple, no neon.
- *   - Neutrals are carbon tinted very slightly toward the brand green (hue 150–155), so the
- *     dark surfaces read as "ink/graphite", not as the generic AI navy.
- *   - One chromatic accent (brand green). Amber / sky / crimson remain ONLY as semantic
- *     status colours for the RevOps AI console (dashboard), never as decoration.
- * · genre: modern-minimal · theme: custom (hzSaaS Shield) · paper: dark + bone bands · accent: chromatic-green */
-
 :root {
   /* Carbon surfaces (dark bands) */
   --color-paper: oklch(14.5% 0.004 155);

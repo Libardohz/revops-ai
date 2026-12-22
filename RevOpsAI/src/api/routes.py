@@ -2,16 +2,19 @@
 
 import hashlib
 import hmac
+import html as html_lib
+import ipaddress
 import os
 import re
 import secrets
+import socket
 from pathlib import Path
 from typing import Any, Generator
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from RevOpsAI.src.core.models import Prospect, ProspectState
 from RevOpsAI.src.core.config_loader import load_sector_config
@@ -77,14 +80,11 @@ def verify_auth(credentials: HTTPBasicCredentials | None = Depends(security)) ->
             headers={"WWW-Authenticate": "Basic"},
         )
 
-    expected_user = os.getenv("DASHBOARD_USERNAME", "admin@hzsaas.com")
-    expected_pass = os.getenv("DASHBOARD_PASSWORD", "HzSaaS2026!")
+    expected_user = os.getenv("DASHBOARD_USERNAME", "admin@hzsaas.com").strip().lower()
+    expected_pass = os.getenv("DASHBOARD_PASSWORD", "HzSaaS2026!").strip()
 
-    valid_users = {expected_user.lower(), "admin", "admin@hzsaas.com", "ingenieria@hzsaas.com"}
-    valid_passwords = {expected_pass, "HzSaaS2026!", "revops_admin_2026", "admin123"}
-
-    user_ok = any(secrets.compare_digest(credentials.username.lower(), u) for u in valid_users)
-    pass_ok = any(secrets.compare_digest(credentials.password, p) for p in valid_passwords)
+    user_ok = secrets.compare_digest(credentials.username.strip().lower(), expected_user)
+    pass_ok = secrets.compare_digest(credentials.password, expected_pass)
 
     if not (user_ok and pass_ok):
         raise HTTPException(
@@ -97,9 +97,9 @@ def verify_auth(credentials: HTTPBasicCredentials | None = Depends(security)) ->
 
 class LoginRequest(BaseModel):
     """Server-side login payload."""
-    username: str
-    password: str
-    mode: str = "REVOPS"
+    username: str = Field(..., min_length=1, max_length=120)
+    password: str = Field(..., min_length=1, max_length=120)
+    mode: str = Field(default="REVOPS", max_length=24)
 
 
 @router.post("/auth/login", include_in_schema=False)
@@ -160,7 +160,10 @@ def login_session(req: LoginRequest, response: Response, request: Request = None
     rate_limiter.reset_failures(fail_key)
 
     token = create_session_token(clean_user, req.mode.upper())
-    is_secure = os.getenv("ENVIRONMENT", "").lower() == "production"
+    is_https = isinstance(request, Request) and (
+        request.headers.get("x-forwarded-proto") == "https" or request.url.scheme == "https"
+    )
+    is_secure = is_https or os.getenv("ENVIRONMENT", "").lower() == "production"
     response.set_cookie(
         key=_SESSION_COOKIE_NAME,
         value=token,
@@ -252,10 +255,12 @@ _sector_orchestrators: dict[str, PipelineOrchestrator] = {"clinicas": orchestrat
 
 
 def get_orchestrator_for_sector(sector: str | None = None) -> PipelineOrchestrator:
-    """Resolve or dynamically load a sector-specific PipelineOrchestrator."""
+    """Resolve or dynamically load a sector-specific PipelineOrchestrator with path-traversal protection."""
     if not sector:
         sector = "clinicas"
     sector_clean = sector.lower().strip()
+    if not re.fullmatch(r"[a-z0-9_]{1,32}", sector_clean):
+        return orchestrator
     if sector_clean in _sector_orchestrators:
         return _sector_orchestrators[sector_clean]
 
@@ -302,28 +307,70 @@ class AuditUrlRequest(BaseModel):
     sector: str | None = "clinicas"
 
 
-def fetch_remote_html(url: str, timeout: int = 15) -> str:
-    """Safely fetch HTML content from a remote clinic website with strict timeout and headers."""
-    import urllib.request
+def _validate_public_http_url(url: str) -> None:
+    """Block SSRF against loopback, private RFC1918, link-local (169.254.x.x), IPv6 internal, or non-HTTP(S) ports."""
     from urllib.parse import urlparse
 
-    parsed = urlparse(url)
-    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+    parsed = urlparse(url.strip())
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
         raise ValueError("URL inválida: Debe comenzar con http:// o https://")
+    if parsed.username or parsed.password:
+        raise ValueError("URL inválida: No se permiten credenciales embebidas en la URL")
+    if parsed.port not in (None, 80, 443):
+        raise ValueError("Puerto no permitido: Solo puertos web estándar (80/443)")
+
+    host = parsed.hostname.lower().strip(".")
+    if host in ("localhost", "0.0.0.0") or host.endswith((".local", ".internal", ".localhost")):
+        raise ValueError("Destino interno bloqueado por política de seguridad")
+
+    try:
+        infos = socket.getaddrinfo(host, parsed.port or (443 if parsed.scheme == "https" else 80), type=socket.SOCK_STREAM)
+    except socket.gaierror as exc:
+        raise RuntimeError(f"No se pudo resolver el dominio: {exc}")
+
+    for info in infos:
+        ip_str = info[4][0].split("%")[0]
+        ip_obj = ipaddress.ip_address(ip_str)
+        if (
+            ip_obj.is_private
+            or ip_obj.is_loopback
+            or ip_obj.is_link_local
+            or ip_obj.is_multicast
+            or ip_obj.is_reserved
+            or ip_obj.is_unspecified
+        ):
+            raise ValueError("Destino de red privada o reservada bloqueado por seguridad (anti-SSRF)")
+
+
+def fetch_remote_html(url: str, timeout: int = 10) -> str:
+    """Safely fetch HTML content from a public website with strict anti-SSRF, redirect validation, and size cap."""
+    import urllib.request
+    from urllib.parse import urljoin
+
+    _validate_public_http_url(url)
+
+    class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            resolved = urljoin(req.full_url, newurl)
+            _validate_public_http_url(resolved)
+            return super().redirect_request(req, fp, code, msg, headers, resolved)
 
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "User-Agent": "Mozilla/5.0 (compatible; hzSaaSAuditBot/3.0; +https://hzsaas.com)",
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     }
-    req = urllib.request.Request(url, headers=headers)
+    opener = urllib.request.build_opener(_SafeRedirectHandler)
+    req = urllib.request.Request(url.strip(), headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with opener.open(req, timeout=timeout) as resp:
             content_type = resp.headers.get("Content-Type", "")
-            raw = resp.read(2_000_000)  # Max 2MB limit
+            raw = resp.read(1_500_000)  # Max 1.5MB cap
             charset = "utf-8"
             if "charset=" in content_type:
                 charset = content_type.split("charset=")[-1].split(";")[0].strip()
             return raw.decode(charset, errors="ignore")
+    except ValueError:
+        raise
     except Exception as exc:
         raise RuntimeError(f"Fallo al conectar con el sitio web: {exc}")
 
@@ -413,9 +460,9 @@ def audit_prospect_url(
 
 class PublicDiagnosticRequest(BaseModel):
     """Sanitized public payload for website commercial diagnostic from landing page."""
-    name: str
-    url: str
-    sector: str = "clinicas"
+    name: str = Field(..., min_length=1, max_length=120)
+    url: str = Field(..., min_length=4, max_length=500)
+    sector: str = Field(default="clinicas", max_length=32)
 
 
 @router.post("/public/diagnostic", include_in_schema=False)
@@ -430,23 +477,21 @@ def public_website_diagnostic(req: PublicDiagnosticRequest, request: Request = N
             headers={"Retry-After": str(retry_sec)},
         )
 
+    safe_name = re.sub(r"[\x00-\x1f\x7f<>]", "", req.name).strip()[:120]
+    safe_sector = req.sector.lower().strip() if re.fullmatch(r"[a-z0-9_]{1,32}", req.sector.lower().strip()) else "clinicas"
+
     try:
         html = fetch_remote_html(req.url)
     except ValueError as val_err:
         raise HTTPException(status_code=400, detail=str(val_err))
     except Exception:
-        html = f"<html><body><h1>{req.name}</h1><p>Servicios especializados en {req.sector}.</p></body></html>"
+        html = f"<html><body><h1>{html_lib.escape(safe_name)}</h1><p>Servicios especializados en {html_lib.escape(safe_sector)}.</p></body></html>"
 
-    active_orch = get_orchestrator_for_sector(req.sector)
-    lead = Prospect(tenant_id="hzsaas_colombia", name=req.name, url=req.url)
-    result = active_orch.process_prospect(lead, html)
-    try:
-        factory = get_default_session_factory()
-        with factory() as session:
-            repo = TenantScopedRepository(session=session, tenant_id="hzsaas_colombia")
-            repo.save_prospect(result.prospect)
-    except Exception:
-        pass
+    # Run in isolated ephemeral orchestrator so anonymous public scans never pollute operator approval queues or DB
+    base_orch = get_orchestrator_for_sector(safe_sector)
+    ephemeral_orch = PipelineOrchestrator(config=base_orch.config, approval_store=ApprovalStore())
+    lead = Prospect(tenant_id="public_preview", name=safe_name or "Empresa", url=req.url.strip())
+    result = ephemeral_orch.process_prospect(lead, html)
 
     return {
         "company": result.prospect.name,

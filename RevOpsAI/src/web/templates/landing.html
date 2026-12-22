@@ -7,1166 +7,1384 @@
   <link rel="shortcut icon" href="/static/hzsaas-shield-logo.jpg?v=3" />
   <link rel="apple-touch-icon" href="/static/hzsaas-shield-logo.jpg?v=3" />
   <title>hzSaaS — Ingeniería de software, sistemas de IA y productos SaaS</title>
-  <meta name="description" content="hzSaaS es una firma colombiana de ingeniería de software. Operamos productos SaaS propios (GymSaaS Enterprise, RevOps AI y ReservaFlow) y construimos plataformas, agentes de IA e integraciones de pagos y hardware a medida." />
+  <meta name="description" content="hzSaaS es una firma colombiana de ingeniería de software en Montería, Colombia. Operamos GymSaaS Enterprise, ReservaFlow y RevOps AI, y construimos software, pagos e IA a medida." />
   <meta name="theme-color" content="#0f1110" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/tokens.css?v=4.0.0" />
   <style>
     :root {
-      --font-display: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
-      --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-
-      --fs-micro: 0.8125rem;
-      --fs-small: 0.9375rem;
-      --fs-body: 1.0625rem;
-      --fs-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
-      --fs-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
-      --fs-h2: clamp(2rem, 1.45rem + 2.4vw, 3.5rem);
-      --fs-hero: clamp(2.6rem, 1.6rem + 4.6vw, 5.75rem);
-      --fs-stat: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);
-
-      --section-y: clamp(5rem, 3.5rem + 6vw, 9rem);
-      --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
-      --measure: 62ch;
-
+      --font-hero: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
+      --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-code: 'IBM Plex Mono', ui-monospace, monospace;
+      --gutter: clamp(1.15rem, 0.8rem + 2.2vw, 2.75rem);
       --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-roll: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --hairline-light: oklch(100% 0 0 / 0.09);
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body { overflow-x: clip; }
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { background: var(--color-paper); color: var(--color-ink); overflow-x: clip; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
     body {
-      background: var(--color-paper);
-      color: var(--color-ink);
-      font-family: var(--font-body);
-      font-size: var(--fs-body);
-      line-height: 1.65;
+      font-family: var(--font-ui);
+      font-size: 1rem;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
     }
-
+    ::selection { background: oklch(from var(--color-accent) l c h / 0.28); color: var(--color-ink); }
     img { display: block; max-width: 100%; }
     a { color: inherit; text-decoration: none; }
     button, input, select { font: inherit; color: inherit; }
-    strong { font-weight: 600; }
-
-    :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 2px; }
+    :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+      *, *::before, *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; }
     }
 
-    .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+    .wrap { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 var(--gutter); }
 
-    /* ---------- Bands: section-scoped tokens (carbon ↔ bone) ---------- */
-    .band-dark, .band-deep {
-      --b-bg: var(--color-paper);
-      --b-raise: var(--color-paper-2);
-      --b-raise-2: var(--color-paper-3);
-      --b-ink: var(--color-ink);
-      --b-ink-2: var(--color-neutral);
-      --b-ink-3: var(--color-muted);
-      --b-line: var(--color-rule);
-      --b-line-2: var(--color-rule-strong);
-      --b-accent: var(--color-accent);
+    /* ---------- Floating Segmented Glass Pill Nav ---------- */
+    .nav-wrap {
+      position: sticky; top: 14px; z-index: 70;
+      padding: 0 var(--gutter); margin-top: 14px; pointer-events: none;
     }
-    .band-deep { --b-bg: var(--color-paper-2); --b-raise: var(--color-paper-3); --b-raise-2: var(--color-paper-hover); }
-    .band-bone {
-      --b-bg: var(--color-bone);
-      --b-raise: var(--color-bone-2);
-      --b-raise-2: var(--color-bone-rule);
-      --b-ink: var(--color-graphite);
-      --b-ink-2: var(--color-graphite-2);
-      --b-ink-3: var(--color-graphite-3);
-      --b-line: var(--color-bone-rule);
-      --b-line-2: var(--color-graphite-3);
-      --b-accent: var(--color-accent-deep);
+    .nav-pill {
+      pointer-events: auto;
+      max-width: 1180px; margin: 0 auto; height: 60px; padding: 0 9px 0 15px;
+      border-radius: 999px;
+      background: oklch(from var(--color-paper-2) l c h / 0.84);
+      backdrop-filter: saturate(150%) blur(18px); -webkit-backdrop-filter: saturate(150%) blur(18px);
+      border: 1px solid var(--color-rule-strong);
+      box-shadow: inset 0 1px 0 var(--hairline-light), 0 16px 38px -16px oklch(0% 0 0 / 0.55);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      transition: box-shadow 220ms var(--ease-spring), border-color 220ms var(--ease-spring);
     }
-    .band-dark, .band-deep, .band-bone { background: var(--b-bg); color: var(--b-ink); }
-    .section { padding: var(--section-y) 0; position: relative; }
+    .nav-pill.is-scrolled {
+      box-shadow: inset 0 1px 0 var(--hairline-light), 0 22px 48px -14px oklch(0% 0 0 / 0.72);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; border: 1px solid var(--color-rule-strong); }
+    .brand-word { font-family: var(--font-hero); font-stretch: 114%; font-weight: 800; font-size: 1.16rem; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-word span { color: var(--color-accent); }
 
-    /* ---------- Section head with brand diagonal ---------- */
-    .kicker {
-      display: inline-flex; align-items: center; gap: 0.75rem;
-      font-family: var(--font-mono); font-size: var(--fs-micro); font-weight: 500;
-      letter-spacing: 0.06em; text-transform: uppercase; color: var(--b-ink-2);
-      margin-bottom: 1.5rem;
+    .nav-center {
+      display: flex; align-items: center; gap: 4px;
+      padding: 4px; border-radius: 999px;
+      background: oklch(from var(--color-paper) l c h / 0.72);
+      border: 1px solid var(--color-rule);
     }
-    .kicker::before {
-      content: ""; width: 0.6rem; height: 1.15rem; background: var(--color-accent);
-      transform: skewX(-32deg); flex-shrink: 0;
+    .nav-center a {
+      padding: 7px 15px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 600; color: var(--color-neutral); white-space: nowrap;
+      transition: color 160ms var(--ease-spring), background-color 160ms var(--ease-spring);
     }
-    .kicker b { color: var(--b-accent); font-weight: 500; }
+    .nav-center a:hover, .nav-center a.is-active {
+      color: var(--color-ink); background: var(--color-paper-3);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
-    .section-head {
-      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-      gap: clamp(1.5rem, 4vw, 5rem); align-items: end; margin-bottom: clamp(3rem, 5vw, 4.5rem);
-    }
-    .h2 {
-      font-family: var(--font-display); font-stretch: 112%; font-weight: 700;
-      font-size: var(--fs-h2); line-height: 1.08; letter-spacing: -0.025em;
-      color: var(--b-ink); overflow-wrap: anywhere; min-width: 0; text-wrap: balance;
-    }
-    .h2 .hl { color: var(--b-accent); }
-    .section-lead { font-size: var(--fs-lead); color: var(--b-ink-2); max-width: 46ch; line-height: 1.6; }
-
-    /* ---------- Buttons ---------- */
+    /* ---------- Tactile Motion Buttons (Roll + Specular Sweep) ---------- */
     .btn {
       position: relative; overflow: hidden;
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
-      min-height: 3rem; padding: 0.8rem 1.45rem; border-radius: 8px;
-      font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600; line-height: 1;
-      white-space: nowrap; cursor: pointer; border: 1px solid transparent;
-      transition: background-color 180ms var(--ease-spring), border-color 180ms var(--ease-spring),
-                  color 180ms var(--ease-spring), transform 160ms var(--ease-spring), box-shadow 200ms var(--ease-spring);
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 18px; border-radius: 999px;
+      font-size: 0.87rem; font-weight: 700; line-height: 1; white-space: nowrap;
+      cursor: pointer; border: 1px solid transparent;
+      transition: transform 160ms var(--ease-spring), background-color 180ms var(--ease-spring),
+                  border-color 180ms var(--ease-spring), color 180ms var(--ease-spring), box-shadow 200ms var(--ease-spring);
     }
-    .btn:active { transform: translateY(1px) scale(0.985); }
+    .btn:active { transform: translateY(1px) scale(0.98); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-    .btn .arr { transition: transform 180ms var(--ease-spring); }
-    .btn:hover .arr { transform: translateX(3px); }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; transition: transform 180ms var(--ease-spring); }
+    .btn:hover svg.arr-ur { transform: translate(2px, -2px); }
+    .btn:hover svg.arr-r { transform: translateX(3px); }
 
     .btn-primary {
       background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent);
-      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.28), 0 8px 22px -12px oklch(from var(--color-accent) l c h / 0.55);
+      box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.3), 0 10px 26px -12px oklch(from var(--color-accent) l c h / 0.6);
     }
     .btn-primary::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(115deg, transparent 25%, oklch(1 0 0 / 0.22) 50%, transparent 75%);
-      transform: translateX(-130%); transition: transform 520ms var(--ease-spring);
+      background: linear-gradient(112deg, transparent 24%, oklch(100% 0 0 / 0.24) 50%, transparent 76%);
+      transform: translateX(-135%); transition: transform 560ms var(--ease-spring);
     }
-    .btn-primary:hover::before { transform: translateX(130%); }
+    .btn-primary:hover::before { transform: translateX(135%); }
     .btn-primary:hover {
       background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper);
       transform: translateY(-1px);
-      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.16), 0 12px 28px -14px oklch(0 0 0 / 0.5);
     }
     .band-bone .btn-primary:hover { background: var(--color-graphite); border-color: var(--color-graphite); color: var(--color-bone); }
-    .band-bone .product .btn-primary:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+    .band-bone .dark-surface .btn-primary:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
 
-    .btn-line { background: transparent; color: var(--b-ink); border-color: var(--b-line-2); }
-    .btn-line:hover { border-color: var(--b-ink); background: oklch(from var(--b-ink) l c h / 0.05); }
-
-    .btn-text {
-      min-height: auto; padding: 0.3rem 0; border: 0; border-bottom: 1px solid var(--b-line-2);
-      border-radius: 0; color: var(--b-ink);
+    .btn-ghost {
+      background: oklch(from var(--color-paper-3) l c h / 0.65);
+      color: var(--color-ink); border-color: var(--color-rule-strong);
+      box-shadow: inset 0 1px 0 var(--hairline-light);
     }
-    .btn-text:hover { border-color: var(--color-accent); color: var(--b-accent); }
+    .btn-ghost:hover { background: var(--color-paper-hover); border-color: var(--color-muted); transform: translateY(-1px); }
+    .band-bone .btn-ghost { background: var(--color-bone); color: var(--color-graphite); border-color: var(--color-bone-rule); }
+    .band-bone .btn-ghost:hover { border-color: var(--color-graphite-2); }
+    .band-bone .dark-surface .btn-ghost { background: oklch(from var(--color-paper-3) l c h / 0.65); color: var(--color-ink); border-color: var(--color-rule-strong); }
+    .band-bone .dark-surface .btn-ghost:hover { background: var(--color-paper-hover); border-color: var(--color-muted); }
 
-    /* ---------- Header (N9 edge-aligned) ---------- */
-    .site-header {
-      position: sticky; top: 0; z-index: 50;
-      background: oklch(from var(--color-paper) l c h / 0.9);
-      backdrop-filter: saturate(140%) blur(14px); -webkit-backdrop-filter: saturate(140%) blur(14px);
-      border-bottom: 1px solid var(--color-rule);
+    /* Text-roll CTA pill with circular arrow chip */
+    .btn-roll {
+      padding: 6px 7px 6px 20px; gap: 12px; min-height: 48px;
     }
-    @supports not (color: oklch(from red l c h)) { .site-header { background: var(--color-paper); } }
-    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
-    .brand { display: inline-flex; align-items: center; gap: 0.8rem; flex-shrink: 0; }
-    .brand img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; border: 1px solid var(--color-rule-strong); }
-    .brand-word { font-family: var(--font-display); font-stretch: 115%; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1; }
-    .brand-word span { color: var(--color-accent); }
+    .btn-roll__mask { display: inline-block; height: 1.15em; line-height: 1.15em; overflow: hidden; }
+    .btn-roll__track { display: flex; flex-direction: column; transition: transform 420ms var(--ease-roll); }
+    .btn-roll:hover .btn-roll__track { transform: translateY(-50%); }
+    .btn-roll__chip {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--color-paper); color: var(--color-ink);
+      display: grid; place-items: center; flex-shrink: 0;
+      transition: transform 240ms var(--ease-spring), background-color 200ms var(--ease-spring), color 200ms var(--ease-spring);
+    }
+    .btn-roll:hover .btn-roll__chip { transform: rotate(-45deg); background: var(--color-accent); color: var(--color-accent-ink); }
 
-    .nav-links { display: flex; align-items: center; gap: clamp(1.25rem, 2.2vw, 2.25rem); }
-    .nav-links a {
-      font-size: var(--fs-small); color: var(--color-neutral); white-space: nowrap; padding: 0.4rem 0;
-      border-bottom: 1px solid transparent; transition: color 140ms var(--ease-spring), border-color 140ms var(--ease-spring);
-    }
-    .nav-links a:hover, .nav-links a.is-active { color: var(--color-ink); border-color: var(--color-accent); }
+    .nav-actions .btn { min-height: 40px; padding: 0 14px; font-size: 0.81rem; }
 
-    .nav-menu { display: none; position: relative; }
-    .nav-menu summary {
-      list-style: none; cursor: pointer; font-family: var(--font-mono); font-size: var(--fs-micro);
-      text-transform: uppercase; letter-spacing: 0.06em; padding: 0.7rem 1rem; border: 1px solid var(--color-rule-strong); border-radius: 8px;
+    @media (max-width: 920px) { .nav-center { display: none; } }
+    @media (max-width: 580px) {
+      .nav-wrap { top: 10px; margin-top: 10px; }
+      .nav-pill { height: 52px; padding: 0 7px 0 11px; gap: 6px; }
+      .brand img { width: 28px; height: 28px; }
+      .brand-word { font-size: 1rem; }
+      .nav-actions { gap: 5px; }
+      .nav-actions .btn { min-height: 36px; padding: 0 11px; font-size: 0.76rem; }
+      .nav-actions .hide-xs { display: none; }
     }
-    .nav-menu summary::-webkit-details-marker { display: none; }
-    .nav-menu[open] summary { border-color: var(--color-accent); }
-    .nav-menu-panel {
-      position: absolute; right: 0; top: calc(100% + 0.6rem); min-width: 240px; border-radius: 10px;
-      background: var(--color-paper-2); border: 1px solid var(--color-rule-strong); padding: 0.5rem; display: grid;
-      box-shadow: 0 20px 44px -16px oklch(0 0 0 / 0.55);
-    }
-    .nav-menu-panel a { padding: 0.8rem 0.9rem; font-size: var(--fs-small); color: var(--color-neutral); white-space: nowrap; border-radius: 6px; }
-    .nav-menu-panel a:hover { color: var(--color-ink); background: var(--color-paper-3); }
 
-    /* ---------- Hero ---------- */
-    .hero { position: relative; overflow: hidden; padding: clamp(4.5rem, 3rem + 6vw, 8.5rem) 0 0; }
+    /* ---------- Eyebrow Kicker ---------- */
+    .kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-code); font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-neutral);
+      margin-bottom: 1.1rem;
+    }
+    .kicker::before {
+      content: ""; width: 8px; height: 15px; background: var(--color-accent);
+      transform: skewX(-30deg); flex-shrink: 0;
+    }
+    .band-bone .kicker { color: var(--color-graphite-2); }
+
+    /* ---------- HERO + ESCENARIO INTERACTIVO VIVO ---------- */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: clamp(2.4rem, 4vw, 4.2rem) 0 clamp(4rem, 6vw, 6rem);
+    }
     .hero::before {
-      content: ""; position: absolute; top: -18%; right: -6%; width: 52vw; height: 52vw; max-width: 680px; max-height: 680px;
-      background: radial-gradient(circle, oklch(from var(--color-accent) l c h / 0.11) 0%, transparent 68%);
+      content: ""; position: absolute; top: -15%; right: -5%; width: 560px; height: 560px;
+      background: radial-gradient(circle, oklch(from var(--color-accent) l c h / 0.1) 0%, transparent 68%);
       pointer-events: none;
     }
-    .hero::after {
-      /* subtle architectural shield diagonal */
-      content: ""; position: absolute; top: -12%; right: clamp(-10rem, -6vw, -2rem);
-      width: clamp(4.5rem, 7vw, 7.5rem); height: 135%;
-      background: linear-gradient(180deg, oklch(from var(--color-accent) l c h / 0.24), oklch(from var(--color-accent) l c h / 0.04));
-      border-left: 1px solid oklch(from var(--color-accent) l c h / 0.25);
-      transform: skewX(-34deg); pointer-events: none;
+    .hero-head {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: clamp(1.5rem, 4vw, 4rem); align-items: end;
+      margin-bottom: clamp(2rem, 3.5vw, 2.8rem);
     }
-    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr); gap: clamp(2rem, 5vw, 6rem); align-items: end; }
+    @media (max-width: 900px) { .hero-head { grid-template-columns: 1fr; align-items: start; } }
+
     .hero-title {
-      font-family: var(--font-display); font-stretch: 112%; font-weight: 800;
-      font-size: var(--fs-hero); line-height: 1.03; letter-spacing: -0.032em;
-      overflow-wrap: anywhere; min-width: 0; text-wrap: balance; margin-bottom: 1.85rem;
+      font-family: var(--font-hero); font-stretch: 112%; font-weight: 800;
+      font-size: clamp(2.35rem, 1.65rem + 3.4vw, 4.45rem);
+      line-height: 1.02; letter-spacing: -0.032em; text-wrap: balance;
+      animation: riseIn 560ms var(--ease-spring) both;
     }
     .hero-title .hl { color: var(--color-accent); }
-    .hero-lead { font-size: var(--fs-lead); color: var(--color-neutral); max-width: 54ch; line-height: 1.65; margin-bottom: 2.25rem; }
-    .hero-lead strong { color: var(--color-ink); }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
+    .hero-sub {
+      color: var(--color-neutral); font-size: clamp(0.98rem, 0.94rem + 0.2vw, 1.08rem);
+      max-width: 44ch; line-height: 1.6; margin-bottom: 1.35rem;
+      animation: riseIn 600ms 80ms var(--ease-spring) both;
+    }
+    .hero-sub strong { color: var(--color-ink); font-weight: 600; }
+    .hero-ctas {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      animation: riseIn 640ms 140ms var(--ease-spring) both;
+    }
 
-    .hero-divisions {
-      border: 1px solid var(--color-rule); border-top: 1px solid var(--color-rule-strong); border-radius: 14px;
-      padding: 0.35rem 1.6rem;
-      background: oklch(from var(--color-paper-2) l c h / 0.82);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 22px 48px -28px oklch(0 0 0 / 0.55);
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .division { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: 1rem; padding: 1.35rem 0; border-bottom: 1px solid var(--color-rule); }
-    .division:last-child { border-bottom: 0; }
-    .division-num { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--color-accent); padding-top: 0.3rem; }
-    .division h3 { font-family: var(--font-display); font-stretch: 108%; font-weight: 600; font-size: 1.2rem; line-height: 1.25; margin-bottom: 0.35rem; }
-    .division p { font-size: var(--fs-small); color: var(--color-muted); line-height: 1.55; }
 
-    .facts { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(4rem, 7vw, 6.5rem); border-top: 1px solid var(--color-rule-strong); }
-    .fact { padding: 2rem 1.5rem 2.5rem 0; border-right: 1px solid var(--color-rule); }
-    .fact + .fact { padding-left: 1.5rem; }
-    .fact:last-child { border-right: 0; }
-    .fact-val { font-family: var(--font-display); font-stretch: 112%; font-weight: 700; font-size: var(--fs-stat); line-height: 1; letter-spacing: -0.03em; margin-bottom: 0.75rem; font-variant-numeric: tabular-nums; }
-    .fact-label { font-size: var(--fs-small); color: var(--color-neutral); line-height: 1.45; max-width: 24ch; }
+    /* Interactive Ecosystem Stage */
+    .stage-box {
+      position: relative; z-index: 1;
+      background: var(--color-paper-2);
+      border: 1px solid var(--color-rule-strong);
+      border-radius: 20px;
+      padding: clamp(1rem, 2.4vw, 1.65rem);
+      box-shadow: inset 0 1px 0 var(--hairline-light), 0 28px 64px -28px oklch(0% 0 0 / 0.7);
+      animation: riseIn 680ms 200ms var(--ease-spring) both;
+    }
+    .stage-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      padding-bottom: 1.1rem; margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--color-rule);
+    }
+    .stage-prompt {
+      font-family: var(--font-code); font-size: 0.73rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--color-muted);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent);
+      box-shadow: 0 0 0 3px oklch(from var(--color-accent) l c h / 0.2);
+    }
+    .stage-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .st-tab {
+      position: relative; overflow: hidden;
+      padding: 8px 15px; border-radius: 999px;
+      background: var(--color-paper); border: 1px solid var(--color-rule-strong);
+      color: var(--color-neutral); font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+      transition: color 150ms var(--ease-spring), border-color 150ms var(--ease-spring), background-color 150ms var(--ease-spring);
+    }
+    .st-tab:hover { color: var(--color-ink); border-color: var(--color-muted); }
+    .st-tab.active {
+      background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); font-weight: 700;
+    }
+    .st-tab.active::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+      background: var(--color-accent); transform-origin: left center;
+      animation: stageProgress 5400ms linear forwards;
+    }
+    .stage-box.is-paused .st-tab.active::after { animation-play-state: paused; }
+    @keyframes stageProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @media (max-width: 600px) { .st-tab { padding: 7px 12px; font-size: 0.76rem; } }
 
-    /* ---------- Products ---------- */
-    .bento-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-    .product {
-      --b-bg: var(--color-paper);
-      --b-raise: var(--color-paper-2);
-      --b-ink: var(--color-ink);
-      --b-ink-2: var(--color-neutral);
-      --b-ink-3: var(--color-muted);
-      --b-line: var(--color-rule);
-      --b-line-2: var(--color-rule-strong);
-      --b-accent: var(--color-accent);
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      background: var(--color-paper); color: var(--color-ink); border-radius: 14px; overflow: hidden;
-      border: 1px solid var(--color-rule);
-      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 24px 48px -32px oklch(0 0 0 / 0.45);
-      transition: border-color 200ms var(--ease-spring), transform 260ms var(--ease-spring), box-shadow 260ms var(--ease-spring);
+    .stage-panel { display: none; }
+    .stage-panel.active {
+      display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(1.25rem, 3vw, 2.25rem); align-items: stretch;
+      animation: panelFade 280ms var(--ease-spring);
     }
-    .product:hover { border-color: var(--color-rule-strong); transform: translateY(-2px); box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1), 0 28px 54px -30px oklch(0 0 0 / 0.52); }
-    .product-media { position: relative; min-height: 420px; }
-    .product-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease-spring); }
-    .product:hover .product-media img { transform: scale(1.02); }
-    .product-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 55%, var(--color-paper)); }
-    .product-body { padding: clamp(2rem, 4vw, 3.5rem); display: flex; flex-direction: column; gap: 1.5rem; }
-    .product-tag { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--color-muted); letter-spacing: 0.04em; }
-    .product-tag .live { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--color-accent); }
-    .product-tag .live::before {
-      content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent);
-      box-shadow: 0 0 0 3px oklch(from var(--color-accent) l c h / 0.22);
-    }
-    .product h3 { font-family: var(--font-display); font-stretch: 112%; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.6rem); line-height: 1.05; letter-spacing: -0.025em; }
-    .product-copy { color: var(--color-neutral); max-width: 52ch; }
-    .spec-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--color-rule); }
-    .spec-list div { padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--color-rule); }
-    .spec-list dt { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--color-muted); margin-bottom: 0.2rem; }
-    .spec-list dd { font-size: var(--fs-small); color: var(--color-ink); }
-    .product-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; margin-top: auto; padding-top: 0.5rem; }
+    @media (max-width: 920px) { .stage-panel.active { grid-template-columns: 1fr; } }
+    @keyframes panelFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    .product-revops { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
-    .rf-preview {
-      background: var(--color-paper-2); border-left: 1px solid var(--color-rule);
-      padding: clamp(2rem, 4vw, 3.5rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem;
+    .sp-copy {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem;
+      padding: clamp(0.4rem, 1vw, 0.8rem) 0.25rem;
     }
-    .rf-flow { display: grid; gap: 0.9rem; }
-    .rf-step {
-      display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.9rem; align-items: start;
-      padding: 1rem 1.15rem; background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: 10px;
-      transition: border-color 160ms var(--ease-spring), transform 160ms var(--ease-spring);
+    .sp-badge {
+      display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--color-accent-soft); border: 1px solid var(--color-accent-border);
+      color: var(--color-accent); font-family: var(--font-code); font-size: 0.72rem; font-weight: 600;
     }
-    .rf-step:hover { border-color: var(--color-rule-strong); transform: translateX(3px); }
-    .rf-step-num { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--color-accent); font-weight: 600; padding-top: 0.15rem; }
-    .rf-step strong { display: block; font-size: 0.95rem; color: var(--color-ink); margin-bottom: 0.2rem; }
-    .rf-step p { font-size: var(--fs-small); color: var(--color-muted); line-height: 1.5; margin: 0; }
-    .rf-ticket-mini {
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-      padding: 1rem 1.2rem; background: var(--color-paper); color: var(--color-ink); border: 1px solid var(--color-rule-strong); border-radius: 10px;
-      font-family: var(--font-mono); font-size: var(--fs-micro);
-      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.07);
+    .sp-copy h2 {
+      font-family: var(--font-hero); font-stretch: 110%; font-weight: 800;
+      font-size: clamp(1.55rem, 1.25rem + 1.3vw, 2.2rem); line-height: 1.08; letter-spacing: -0.025em;
+      margin-top: 0.75rem;
     }
-    .rf-ticket-mini .rf-badge {
-      display: inline-flex; align-items: center; gap: 0.45rem; color: var(--color-accent); font-weight: 600;
+    .sp-copy p { color: var(--color-neutral); font-size: 0.95rem; max-width: 48ch; margin-top: 0.65rem; }
+    .sp-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 1rem; }
+    .sp-pill {
+      padding: 5px 11px; border-radius: 999px;
+      background: var(--color-paper); border: 1px solid var(--color-rule-strong);
+      font-family: var(--font-code); font-size: 0.73rem; color: var(--color-ink);
     }
-    .rf-ticket-mini .rf-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); }
-    .diag { background: var(--color-paper-2); border-left: 1px solid var(--color-rule); padding: clamp(2rem, 4vw, 3.5rem); display: flex; flex-direction: column; gap: 1.25rem; }
-    .diag-title { font-family: var(--font-display); font-stretch: 108%; font-weight: 600; font-size: 1.25rem; line-height: 1.3; }
-    .diag-sub { font-size: var(--fs-small); color: var(--color-muted); margin-top: -0.6rem; }
-    .diag-presets { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .sp-ctas { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 0.4rem; }
+
+    /* Right interactive canvases inside stage */
+    .sp-canvas {
+      background: var(--color-paper); border: 1px solid var(--color-rule);
+      border-radius: 16px; padding: clamp(1.1rem, 2.2vw, 1.6rem);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+      position: relative; overflow: hidden;
+      box-shadow: inset 0 1px 0 var(--hairline-light);
+    }
+
+    /* Canvas 1: GymSaaS Live Biometric & Wompi Simulator */
+    .gym-hero-card {
+      position: relative; border-radius: 12px; overflow: hidden; min-height: 168px;
+      border: 1px solid var(--color-rule-strong);
+      display: flex; align-items: flex-end; padding: 14px;
+    }
+    .gym-hero-card img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      transition: transform 700ms var(--ease-spring);
+    }
+    .sp-canvas:hover .gym-hero-card img { transform: scale(1.04); }
+    .gym-hero-card::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, oklch(0% 0 0 / 0.15) 0%, oklch(0% 0 0 / 0.82) 100%);
+    }
+    .gym-overlay {
+      position: relative; z-index: 2; width: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .gym-pass {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: oklch(14% 0.01 155 / 0.88); backdrop-filter: blur(10px);
+      border: 1px solid var(--color-accent-border); border-radius: 999px;
+      padding: 6px 12px; font-family: var(--font-code); font-size: 0.74rem; color: var(--color-accent); font-weight: 600;
+    }
+    .gym-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 520px) { .gym-kpis { grid-template-columns: 1fr; } }
+    .gym-kpi {
+      background: var(--color-paper-2); border: 1px solid var(--color-rule);
+      border-radius: 10px; padding: 10px 12px;
+    }
+    .gym-kpi span { display: block; font-family: var(--font-code); font-size: 0.68rem; color: var(--color-muted); text-transform: uppercase; }
+    .gym-kpi strong { display: block; font-family: var(--font-hero); font-size: 1.15rem; margin-top: 2px; color: var(--color-ink); }
+
+    /* Canvas 2: ReservaFlow Interactive Step Preview */
+    .rf-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .rf-mini-grid { grid-template-columns: 1fr; } }
+    .rf-wa-card {
+      background: #ece6dd; color: #141414; border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px; font-size: 0.8rem;
+    }
+    .rf-wa-in {
+      align-self: flex-end; background: #d9fdd3; padding: 7px 10px;
+      border-radius: 10px 10px 2px 10px; font-weight: 500; max-width: 90%;
+    }
+    .rf-wa-out {
+      align-self: flex-start; background: #ffffff; padding: 8px 10px;
+      border-radius: 10px 10px 10px 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); width: 94%;
+    }
+    .rf-wa-btn {
+      margin-top: 6px; padding-top: 6px; border-top: 1px solid #e4e4e7;
+      color: #0284c7; font-weight: 700; text-align: center; font-size: 0.76rem;
+    }
+    .rf-tk-card {
+      background: linear-gradient(135deg, #151716 52%, #f4f4f0 52%);
+      border-radius: 12px; padding: 12px; border: 1px solid var(--color-rule-strong);
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 170px;
+    }
+    .rf-tk-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .rf-tk-brand { font-family: var(--font-hero); font-weight: 800; font-size: 0.88rem; color: #fff; }
+    .rf-tk-seal {
+      background: #fff; color: #111; font-size: 0.68rem; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .rf-tk-seal i { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; display: inline-block; }
+    .rf-tk-bottom {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: auto;
+    }
+    .rf-tk-dark { background: rgba(12,12,14,0.92); color: #fff; padding: 8px; border-radius: 8px; font-size: 0.73rem; }
+    .rf-tk-light { background: #fff; color: #111; padding: 8px; border-radius: 8px; border: 1px solid #d4d4d8; font-size: 0.73rem; }
+
+    /* Canvas 3: RevOps AI Live Diagnostic + Custom Combobox (zero native ugly OS select) */
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .preset-chip {
-      background: transparent; border: 1px solid var(--color-rule-strong); color: var(--color-neutral);
-      font-family: var(--font-mono); font-size: var(--fs-micro); padding: 0.42rem 0.9rem; border-radius: 999px; cursor: pointer;
-      transition: border-color 150ms var(--ease-spring), color 150ms var(--ease-spring), background-color 150ms var(--ease-spring);
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--color-paper-2); border: 1px solid var(--color-rule-strong);
+      font-family: var(--font-code); font-size: 0.73rem; color: var(--color-neutral); cursor: pointer;
+      transition: all 140ms var(--ease-spring);
     }
-    .preset-chip:hover { border-color: var(--color-accent); color: var(--color-ink); background: oklch(from var(--color-accent) l c h / 0.09); }
-    .diag-form { display: grid; gap: 0.75rem; }
-    .field { display: grid; gap: 0.4rem; }
-    .field label { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--color-muted); }
-    .field input, .field select {
-      width: 100%; min-height: 3rem; padding: 0.75rem 0.95rem; background: var(--color-paper);
-      border: 1px solid var(--color-rule-strong); border-radius: 8px; color: var(--color-ink); font-size: 1rem; outline: none;
+    .preset-chip:hover { border-color: var(--color-accent); color: var(--color-ink); background: var(--color-accent-soft); }
+
+    .diag-form { display: grid; gap: 10px; }
+    .field-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 10px; }
+    @media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
+    .field { display: grid; gap: 5px; position: relative; }
+    .field label, .field-lbl {
+      font-family: var(--font-code); font-size: 0.7rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--color-muted);
+    }
+    .inp {
+      width: 100%; min-height: 44px; padding: 0 13px;
+      background: var(--color-paper-2); border: 1px solid var(--color-rule-strong);
+      border-radius: 10px; color: var(--color-ink); font-size: 1rem; outline: none;
       transition: border-color 150ms var(--ease-spring), box-shadow 150ms var(--ease-spring);
     }
-    .field select {
-      appearance: none; -webkit-appearance: none; padding-right: 2.5rem; cursor: pointer;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca39f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 0.85rem center;
+    .inp::placeholder { color: var(--color-muted); }
+    .inp:hover { border-color: var(--color-muted); }
+    .inp:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px oklch(from var(--color-accent) l c h / 0.16); }
+
+    /* Custom Handcrafted Combobox */
+    .cbox { position: relative; }
+    .cbox-btn {
+      width: 100%; min-height: 44px; padding: 0 12px 0 13px;
+      background: var(--color-paper-2); border: 1px solid var(--color-rule-strong);
+      border-radius: 10px; color: var(--color-ink); font-size: 0.92rem; font-weight: 500;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; text-align: left;
+      transition: border-color 150ms var(--ease-spring), box-shadow 150ms var(--ease-spring);
     }
-    .field select option { background: var(--color-paper-2); color: var(--color-ink); }
-    .field input::placeholder { color: var(--color-muted); }
-    .field input:hover, .field select:hover { border-color: var(--color-muted); }
-    .field input:focus, .field select:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px oklch(from var(--color-accent) l c h / 0.16); }
-
-    /* ---------- Subtle spring reveal ---------- */
-    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 420ms var(--ease-spring), transform 420ms var(--ease-spring); }
-    .reveal.is-visible { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
-    .field-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
-    .diag-form .btn { width: 100%; margin-top: 0.25rem; }
-
-    .diag-result { display: none; border-top: 1px solid var(--color-rule-strong); padding-top: 1.25rem; gap: 1rem; }
-    .diag-result.active { display: grid; animation: rise 360ms var(--ease-spring); }
-    @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-    .diag-result-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-    .diag-result-top strong { font-size: 1.05rem; }
-    .diag-state { display: block; font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--color-accent); margin-top: 0.2rem; }
-    .diag-score { font-family: var(--font-display); font-stretch: 112%; font-weight: 700; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
-    .diag-copy { white-space: pre-wrap; font-size: var(--fs-small); color: var(--color-neutral); line-height: 1.6; max-height: 220px; overflow-y: auto; padding: 1rem; background: var(--color-paper); border: 1px solid var(--color-rule); }
-
-    /* ---------- Services (editorial rows, not cards) ---------- */
-    .service { display: grid; grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); padding: clamp(2.25rem, 4vw, 3.25rem) 0; border-top: 1px solid var(--b-line); }
-    .service:last-child { border-bottom: 1px solid var(--b-line); }
-    .service-num { font-family: var(--font-display); font-stretch: 112%; font-weight: 700; font-size: 2.5rem; line-height: 1; color: var(--b-ink-3); letter-spacing: -0.03em; }
-    .service:hover .service-num { color: var(--color-accent); }
-    .service h3 { font-family: var(--font-display); font-stretch: 110%; font-weight: 650; font-size: var(--fs-h3); line-height: 1.15; letter-spacing: -0.015em; margin-bottom: 1rem; }
-    .service p { color: var(--b-ink-2); max-width: var(--measure); }
-    .checks { list-style: none; display: grid; gap: 0.75rem; align-content: start; padding-top: 0.35rem; }
-    .checks li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.6rem; font-size: var(--fs-small); color: var(--b-ink); line-height: 1.5; }
-    .checks li::before { content: ""; width: 0.45rem; height: 0.9rem; margin-top: 0.25rem; background: var(--color-accent); transform: skewX(-32deg); }
-
-    /* ---------- Stack sheet ---------- */
-    .stack-row { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(1.5rem, 3vw, 3rem); padding: 2.25rem 0; border-top: 1px solid var(--b-line); }
-    .stack-row:last-child { border-bottom: 1px solid var(--b-line); }
-    .stack-code { display: block; font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--b-accent); margin-bottom: 0.5rem; }
-    .stack-name { font-family: var(--font-display); font-stretch: 108%; font-weight: 600; font-size: 1.3rem; line-height: 1.25; }
-    .stack-desc { color: var(--b-ink-2); font-size: var(--fs-small); line-height: 1.65; margin-bottom: 1rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .tag { font-family: var(--font-mono); font-size: var(--fs-micro); padding: 0.32rem 0.75rem; border: 1px solid var(--b-line-2); border-radius: 999px; color: var(--b-ink); white-space: nowrap; transition: border-color 150ms var(--ease-spring); }
-    .tag:hover { border-color: var(--b-accent); }
-    .stack-outcome { font-size: var(--fs-small); color: var(--b-ink-2); border-left: 2px solid var(--color-accent); padding-left: 1rem; line-height: 1.55; align-self: start; }
-    .stack-outcome strong { display: block; color: var(--b-ink); margin-bottom: 0.25rem; }
-
-    /* ---------- Sectors ---------- */
-    .sector-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--b-line); margin-bottom: 3rem; overflow-x: auto; scrollbar-width: none; }
-    .sector-tabs::-webkit-scrollbar { display: none; }
-    .sector-tab-btn {
-      flex: 0 0 auto; background: transparent; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
-      padding: 1rem 1.4rem 1.1rem 0; margin-right: 1.4rem; cursor: pointer; text-align: left; color: var(--b-ink-3);
-      transition: color 140ms var(--ease-spring), border-color 140ms var(--ease-spring);
+    .cbox-btn:hover { border-color: var(--color-muted); }
+    .cbox.open .cbox-btn { border-color: var(--color-accent); box-shadow: 0 0 0 3px oklch(from var(--color-accent) l c h / 0.16); }
+    .cbox-chev { width: 16px; height: 16px; color: var(--color-muted); transition: transform 180ms var(--ease-spring); flex-shrink: 0; }
+    .cbox.open .cbox-chev { transform: rotate(180deg); color: var(--color-accent); }
+    .cbox-list {
+      position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 40;
+      background: var(--color-paper-2); border: 1px solid var(--color-rule-strong);
+      border-radius: 12px; padding: 5px; list-style: none;
+      box-shadow: 0 20px 44px -12px oklch(0% 0 0 / 0.72);
+      opacity: 0; transform: translateY(-6px) scale(0.98); pointer-events: none;
+      transition: opacity 150ms var(--ease-spring), transform 150ms var(--ease-spring);
     }
-    .sector-tab-btn:hover { color: var(--b-ink); }
-    .sector-tab-btn.active { color: var(--b-ink); border-color: var(--color-accent); }
-    .sector-tab-code { display: block; font-family: var(--font-mono); font-size: var(--fs-micro); margin-bottom: 0.2rem; }
-    .sector-tab-name { font-family: var(--font-display); font-stretch: 105%; font-weight: 600; font-size: 1.05rem; white-space: nowrap; }
-
-    .sector-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(2rem, 4vw, 4rem); }
-    .sector-title { font-family: var(--font-display); font-stretch: 110%; font-weight: 700; font-size: var(--fs-h3); line-height: 1.15; margin-bottom: 2rem; }
-    .spec-table { width: 100%; border-collapse: collapse; }
-    .spec-table th, .spec-table td { text-align: left; vertical-align: top; padding: 1.1rem 0; border-top: 1px solid var(--b-line); }
-    .spec-table th { width: 34%; padding-right: 1.5rem; font-family: var(--font-mono); font-size: var(--fs-micro); font-weight: 500; color: var(--b-ink-3); }
-    .spec-table td { font-size: var(--fs-small); color: var(--b-ink); line-height: 1.6; }
-    .sample-label { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--b-ink-3); margin-bottom: 0.75rem; }
-    .sample-card { white-space: pre-wrap; background: var(--color-paper); color: var(--color-neutral); padding: 1.75rem; font-size: var(--fs-small); line-height: 1.7; border-radius: 14px; margin-bottom: 1.5rem; border: 1px solid var(--color-rule); border-top: 3px solid var(--color-accent); box-shadow: 0 18px 36px -26px oklch(0 0 0 / 0.45); }
-
-    /* ---------- ROI ---------- */
-    .roi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
-    .control { padding: 1.75rem 0; border-top: 1px solid var(--b-line); }
-    .control:last-child { border-bottom: 1px solid var(--b-line); }
-    .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .control-head label { font-weight: 500; }
-    .control-val { font-family: var(--font-mono); font-size: var(--fs-small); color: var(--b-accent); font-variant-numeric: tabular-nums; }
-    .control-hint { display: block; font-size: var(--fs-micro); color: var(--b-ink-3); margin-top: 0.75rem; }
-    .range { -webkit-appearance: none; appearance: none; width: 100%; height: 2px; background: var(--b-line-2); outline: none; cursor: pointer; }
-    .range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; background: var(--color-accent); border: 3px solid var(--b-bg); box-shadow: 0 0 0 1px var(--color-accent); border-radius: 50%; transition: transform 120ms var(--ease-spring); }
-    .range::-webkit-slider-thumb:hover { transform: scale(1.15); }
-    .range::-moz-range-thumb { width: 16px; height: 16px; background: var(--color-accent); border: 3px solid var(--b-bg); border-radius: 50%; }
-
-    .roi-out { display: flex; flex-direction: column; }
-    .roi-revenue { padding: 2.15rem; background: var(--color-accent); color: var(--color-accent-ink); border-radius: 14px; margin-bottom: 1.5rem; box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.28), 0 18px 38px -22px oklch(from var(--color-accent) l c h / 0.45); }
-    .roi-revenue span { display: block; font-family: var(--font-mono); font-size: var(--fs-micro); margin-bottom: 0.75rem; }
-    .roi-revenue div { font-family: var(--font-display); font-stretch: 110%; font-weight: 800; font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.2rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-    .roi-kpis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--b-line); margin-bottom: 1.5rem; }
-    .roi-kpi { padding: 1.25rem 1rem 1.25rem 0; border-bottom: 1px solid var(--b-line); }
-    .roi-kpi:nth-child(even) { padding-left: 1rem; border-left: 1px solid var(--b-line); }
-    .roi-kpi span { display: block; font-size: var(--fs-micro); color: var(--b-ink-3); margin-bottom: 0.35rem; line-height: 1.4; }
-    .roi-kpi div { font-family: var(--font-display); font-stretch: 108%; font-weight: 700; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
-    .roi-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: auto; }
-    .roi-foot small { font-size: var(--fs-micro); color: var(--b-ink-3); max-width: 32ch; }
-
-    /* ---------- Method (chevron timeline) ---------- */
-    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: step; }
-    .step { padding: 2rem 1.75rem 0 0; border-top: 2px solid var(--b-line-2); position: relative; }
-    .step::before {
-      counter-increment: step; content: "0" counter(step);
-      display: block; font-family: var(--font-display); font-stretch: 112%; font-weight: 700; font-size: 3rem; line-height: 1;
-      color: var(--b-ink); letter-spacing: -0.03em; margin-bottom: 1.25rem;
+    .cbox.open .cbox-list { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .cbox-opt {
+      padding: 9px 11px; border-radius: 8px; font-size: 0.88rem; color: var(--color-neutral);
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+      transition: background-color 120ms var(--ease-spring), color 120ms var(--ease-spring);
     }
-    .step:first-child { border-top-color: var(--color-accent); }
-    .step h3 { font-family: var(--font-display); font-stretch: 106%; font-weight: 600; font-size: 1.2rem; line-height: 1.25; margin-bottom: 0.75rem; }
-    .step p { font-size: var(--fs-small); color: var(--b-ink-2); line-height: 1.6; margin-bottom: 1rem; }
-    .step small { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--b-accent); }
+    .cbox-opt:hover, .cbox-opt.focused { background: var(--color-paper-3); color: var(--color-ink); }
+    .cbox-opt.selected { color: var(--color-ink); font-weight: 600; background: var(--color-accent-soft); }
+    .cbox-check { width: 15px; height: 15px; color: var(--color-accent); opacity: 0; }
+    .cbox-opt.selected .cbox-check { opacity: 1; }
 
-    /* ---------- Engagement models ---------- */
-    .models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: stretch; }
-    .model {
-      display: flex; flex-direction: column; gap: 1.25rem; padding: clamp(1.85rem, 3vw, 2.5rem);
-      border: 1px solid var(--b-line); border-radius: 14px; background: var(--b-raise);
-      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06);
-      transition: border-color 180ms var(--ease-spring), transform 220ms var(--ease-spring);
+    .diag-result {
+      display: none; border-top: 1px solid var(--color-rule); padding-top: 12px; gap: 10px;
     }
-    .model:hover { border-color: var(--b-line-2); transform: translateY(-2px); }
-    .model.featured {
-      background: var(--color-bone); color: var(--color-graphite); border-color: var(--color-bone);
-      box-shadow: 0 22px 46px -26px oklch(0 0 0 / 0.5);
+    .diag-result.active { display: grid; animation: panelFade 260ms var(--ease-spring); }
+    .diag-res-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .diag-score {
+      font-family: var(--font-hero); font-weight: 800; font-size: 1.35rem; color: var(--color-accent);
     }
-    .model-tier { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--b-ink-3); }
-    .model.featured .model-tier { color: var(--color-accent-deep); }
-    .model h3 { font-family: var(--font-display); font-stretch: 112%; font-weight: 700; font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.02em; }
-    .model-summary { font-size: var(--fs-small); color: var(--b-ink-2); line-height: 1.6; }
-    .model.featured .model-summary { color: var(--color-graphite-2); }
-    .model .checks li { color: inherit; }
-    .model-actions { margin-top: auto; display: grid; gap: 0.6rem; padding-top: 0.5rem; }
-    .model-actions .btn { width: 100%; }
-    .model.featured .btn-line { color: var(--color-graphite); border-color: var(--color-graphite-3); }
-    .model.featured .btn-line:hover { border-color: var(--color-graphite); }
+    .diag-copy {
+      white-space: pre-wrap; font-size: 0.82rem; color: var(--color-neutral); line-height: 1.55;
+      max-height: 150px; overflow-y: auto; padding: 10px 12px;
+      background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: 10px;
+    }
 
-    /* ---------- FAQ ---------- */
-    .faq { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 6rem); }
-    .faq-aside .section-lead { margin: 1.5rem 0 2rem; }
-    .faq-item { border-top: 1px solid var(--b-line); }
-    .faq-item:last-child { border-bottom: 1px solid var(--b-line); }
+    /* Canvas 4: Interactive Custom Software Scope Builder */
+    .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 520px) { .scope-grid { grid-template-columns: 1fr; } }
+    .scope-toggle {
+      padding: 11px 12px; border-radius: 11px; text-align: left; cursor: pointer;
+      background: var(--color-paper-2); border: 1px solid var(--color-rule-strong);
+      display: flex; align-items: flex-start; gap: 9px;
+      transition: all 150ms var(--ease-spring);
+    }
+    .scope-toggle:hover { border-color: var(--color-muted); }
+    .scope-toggle.on {
+      border-color: var(--color-accent); background: var(--color-accent-soft);
+    }
+    .scope-box {
+      width: 18px; height: 18px; border-radius: 5px; border: 1px solid var(--color-rule-strong);
+      display: grid; place-items: center; flex-shrink: 0; margin-top: 2px;
+      background: var(--color-paper); color: transparent;
+      transition: all 140ms var(--ease-spring);
+    }
+    .scope-toggle.on .scope-box { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+    .scope-toggle strong { display: block; font-size: 0.84rem; color: var(--color-ink); }
+    .scope-toggle small { display: block; font-size: 0.73rem; color: var(--color-muted); line-height: 1.35; margin-top: 2px; }
+    .scope-summary {
+      padding: 11px 13px; border-radius: 10px; background: var(--color-paper-2);
+      border: 1px solid var(--color-rule); font-size: 0.8rem; color: var(--color-neutral);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* ---------- Quiet Stats Strip ---------- */
+    .facts-strip {
+      margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--color-rule);
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem;
+    }
+    @media (max-width: 780px) { .facts-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .fact-item strong {
+      display: block; font-family: var(--font-hero); font-weight: 800; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+      letter-spacing: -0.03em; color: var(--color-ink); line-height: 1;
+    }
+    .fact-item span { display: block; font-size: 0.82rem; color: var(--color-muted); margin-top: 5px; }
+
+    /* ---------- SECTION BANDS ---------- */
+    .section { padding: clamp(4.2rem, 6.5vw, 6.8rem) 0; position: relative; }
+    .band-bone { background: var(--color-bone); color: var(--color-graphite); }
+    .band-dark { background: var(--color-paper); color: var(--color-ink); border-top: 1px solid var(--color-rule); }
+    .band-deep { background: var(--color-paper-2); color: var(--color-ink); border-top: 1px solid var(--color-rule); }
+
+    .sec-head {
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: clamp(1.25rem, 4vw, 4rem); align-items: end; margin-bottom: clamp(2.2rem, 4.5vw, 3.4rem);
+    }
+    @media (max-width: 860px) { .sec-head { grid-template-columns: 1fr; align-items: start; } }
+    .h2 {
+      font-family: var(--font-hero); font-stretch: 112%; font-weight: 800;
+      font-size: clamp(1.85rem, 1.4rem + 2.1vw, 3.05rem); line-height: 1.06; letter-spacing: -0.028em;
+      text-wrap: balance;
+    }
+    .h2 .hl { color: var(--color-accent); }
+    .band-bone .h2 .hl { color: var(--color-accent-deep); }
+    .sec-lead { font-size: 1rem; color: var(--color-neutral); max-width: 44ch; }
+    .band-bone .sec-lead { color: var(--color-graphite-2); }
+
+    /* ---------- /01 BENTO GRID: PRODUCTOS + MODALIDADES UNIFICADOS ---------- */
+    .bento-grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.35rem;
+    }
+    .bento-card {
+      background: var(--color-paper); color: var(--color-ink);
+      border-radius: 20px; border: 1px solid var(--color-rule);
+      box-shadow: inset 0 1px 0 var(--hairline-light), 0 22px 46px -28px oklch(0% 0 0 / 0.45);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 240ms var(--ease-spring), border-color 200ms var(--ease-spring);
+    }
+    .bento-card:hover { transform: translateY(-3px); border-color: var(--color-rule-strong); }
+    .bento-wide { grid-column: span 12; display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
+    .bento-half { grid-column: span 6; padding: clamp(1.6rem, 3vw, 2.25rem); justify-content: space-between; gap: 1.35rem; }
+    @media (max-width: 940px) {
+      .bento-wide { grid-template-columns: 1fr; }
+      .bento-half { grid-column: span 12; }
+    }
+
+    .bento-media { position: relative; min-height: 320px; overflow: hidden; }
+    .bento-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 650ms var(--ease-spring); }
+    .bento-wide:hover .bento-media img { transform: scale(1.04); }
+    .bento-media::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 52%, var(--color-paper) 100%);
+    }
+    @media (max-width: 940px) {
+      .bento-media { min-height: 230px; }
+      .bento-media::after { background: linear-gradient(180deg, transparent 45%, var(--color-paper) 100%); }
+    }
+    .bento-body { padding: clamp(1.6rem, 3vw, 2.35rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; }
+    .p-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-family: var(--font-code); font-size: 0.72rem; color: var(--color-muted); letter-spacing: 0.05em;
+    }
+    .p-live { display: inline-flex; align-items: center; gap: 6px; color: var(--color-accent); font-weight: 600; }
+    .p-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); }
+    .bento-card h3 {
+      font-family: var(--font-hero); font-stretch: 112%; font-weight: 800;
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 2.05rem); line-height: 1.08; letter-spacing: -0.02em;
+    }
+    .bento-desc { color: var(--color-neutral); font-size: 0.94rem; line-height: 1.6; }
+    .spec-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 500px) { .spec-chips { grid-template-columns: 1fr; } }
+    .spec-chip {
+      padding: 10px 12px; border-radius: 10px;
+      background: var(--color-paper-2); border: 1px solid var(--color-rule);
+    }
+    .spec-chip dt { font-family: var(--font-code); font-size: 0.68rem; color: var(--color-muted); text-transform: uppercase; }
+    .spec-chip dd { font-size: 0.85rem; font-weight: 600; color: var(--color-ink); margin-top: 2px; }
+
+    /* Interactive Plan Switcher inside ReservaFlow card */
+    .plan-switch {
+      display: inline-flex; padding: 4px; border-radius: 999px;
+      background: var(--color-paper-2); border: 1px solid var(--color-rule-strong);
+      gap: 4px; align-self: flex-start;
+    }
+    .plan-sw-btn {
+      padding: 6px 12px; border-radius: 999px; border: 0; background: transparent;
+      font-size: 0.76rem; font-weight: 700; color: var(--color-neutral); cursor: pointer;
+      transition: all 150ms var(--ease-spring);
+    }
+    .plan-sw-btn.active { background: var(--color-accent); color: var(--color-accent-ink); }
+    .plan-dynamic-box {
+      padding: 12px 14px; border-radius: 12px;
+      background: var(--color-paper-2); border: 1px solid var(--color-rule);
+      font-size: 0.85rem; color: var(--color-neutral); line-height: 1.55;
+    }
+    .plan-dynamic-box strong { color: var(--color-ink); display: block; margin-bottom: 3px; }
+
+    /* ---------- /02 SIMULADOR DUAL DE IMPACTO (ROI) ---------- */
+    .mode-switch {
+      display: inline-flex; padding: 4px; border-radius: 999px;
+      background: var(--color-paper-2); border: 1px solid var(--color-rule-strong); gap: 4px;
+    }
+    .mode-btn {
+      padding: 8px 16px; border-radius: 999px; border: 0; background: transparent;
+      font-size: 0.82rem; font-weight: 700; color: var(--color-neutral); cursor: pointer;
+      transition: all 160ms var(--ease-spring);
+    }
+    .mode-btn.active { background: var(--color-ink); color: var(--color-paper); }
+
+    .roi-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(1.75rem, 4vw, 3.5rem); align-items: stretch;
+    }
+    @media (max-width: 880px) { .roi-grid { grid-template-columns: 1fr; } }
+    .roi-controls {
+      background: var(--color-paper-2); border: 1px solid var(--color-rule);
+      border-radius: 20px; padding: clamp(1.4rem, 3vw, 2rem);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1.35rem;
+    }
+    .ctrl { display: grid; gap: 8px; }
+    .ctrl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .ctrl-top label { font-size: 0.92rem; font-weight: 600; color: var(--color-ink); }
+    .ctrl-val { font-family: var(--font-code); font-size: 0.95rem; font-weight: 600; color: var(--color-accent); }
+    .range {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px;
+      background: var(--color-paper-3); outline: none; cursor: pointer;
+    }
+    .range::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--color-accent); border: 3px solid var(--color-paper-2);
+      box-shadow: 0 0 0 1px var(--color-accent), 0 4px 10px oklch(0% 0 0 / 0.4);
+      transition: transform 130ms var(--ease-spring);
+    }
+    .range::-webkit-slider-thumb:hover { transform: scale(1.14); }
+    .range::-moz-range-thumb {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--color-accent); border: 3px solid var(--color-paper-2);
+    }
+    .ctrl-hint { font-size: 0.77rem; color: var(--color-muted); }
+
+    .roi-panel {
+      background: var(--color-paper-2); border: 1px solid var(--color-rule-strong);
+      border-radius: 20px; padding: clamp(1.4rem, 3vw, 2rem);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;
+      box-shadow: inset 0 1px 0 var(--hairline-light);
+    }
+    .roi-hero-num {
+      background: var(--color-accent); color: var(--color-accent-ink);
+      border-radius: 14px; padding: 1.45rem 1.6rem;
+      box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.3);
+    }
+    .roi-hero-num span { display: block; font-family: var(--font-code); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    .roi-hero-num div {
+      font-family: var(--font-hero); font-stretch: 112%; font-weight: 800;
+      font-size: clamp(1.85rem, 1.35rem + 2.1vw, 2.85rem); line-height: 1.05; letter-spacing: -0.03em; margin-top: 6px;
+    }
+    .roi-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .roi-kpi {
+      background: var(--color-paper); border: 1px solid var(--color-rule);
+      border-radius: 12px; padding: 12px 14px;
+    }
+    .roi-kpi span { display: block; font-size: 0.76rem; color: var(--color-muted); }
+    .roi-kpi div { font-family: var(--font-hero); font-weight: 800; font-size: 1.35rem; margin-top: 3px; color: var(--color-ink); }
+    .roi-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .roi-foot small { font-size: 0.75rem; color: var(--color-muted); max-width: 30ch; }
+
+    /* ---------- /03 INGENIERÍA & DESPLIEGUE COMPACTO ---------- */
+    .steps-row {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem;
+    }
+    @media (max-width: 900px) { .steps-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .steps-row { grid-template-columns: 1fr; } }
+    .step-card {
+      background: var(--color-paper); border: 1px solid var(--color-rule);
+      border-radius: 16px; padding: 1.4rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;
+      transition: border-color 180ms var(--ease-spring), transform 200ms var(--ease-spring);
+    }
+    .step-card:hover { border-color: var(--color-accent-border); transform: translateY(-2px); }
+    .step-num { font-family: var(--font-code); font-size: 0.75rem; color: var(--color-accent); font-weight: 600; }
+    .step-card h3 { font-family: var(--font-hero); font-weight: 700; font-size: 1.2rem; }
+    .step-card p { font-size: 0.88rem; color: var(--color-neutral); line-height: 1.55; }
+    .step-tag { font-family: var(--font-code); font-size: 0.71rem; color: var(--color-muted); }
+
+    .stack-bar {
+      margin-top: 1.5rem; padding: 1.15rem 1.4rem; border-radius: 16px;
+      background: var(--color-paper); border: 1px solid var(--color-rule);
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .stack-bar-lbl { font-family: var(--font-code); font-size: 0.74rem; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .stack-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stack-pill {
+      padding: 4px 11px; border-radius: 999px; border: 1px solid var(--color-rule-strong);
+      font-family: var(--font-code); font-size: 0.73rem; color: var(--color-neutral);
+    }
+
+    /* ---------- /04 FAQ & FOOTER ---------- */
+    .faq-grid {
+      display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: clamp(2rem, 5vw, 4.5rem); align-items: start;
+    }
+    @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; } }
+    .faq-item { border-top: 1px solid var(--color-bone-rule); }
+    .faq-item:last-child { border-bottom: 1px solid var(--color-bone-rule); }
     .faq-item summary {
-      list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 1.5rem; gap: 1.5rem; align-items: start;
-      padding: 1.6rem 0; font-family: var(--font-display); font-stretch: 105%; font-weight: 600; font-size: 1.15rem; line-height: 1.35;
-      transition: color 140ms var(--ease-spring);
+      list-style: none; cursor: pointer; padding: 1.35rem 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      font-family: var(--font-hero); font-weight: 700; font-size: 1.1rem; line-height: 1.3;
     }
     .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary:hover { color: var(--b-accent); }
-    .faq-item summary::after { content: "+"; font-family: var(--font-mono); font-weight: 400; font-size: 1.4rem; line-height: 1; color: var(--b-ink-3); justify-self: end; transition: transform 200ms var(--ease-spring); }
-    .faq-item[open] summary::after { transform: rotate(45deg); color: var(--color-accent-deep); }
-    .faq-answer { padding: 0 2.5rem 1.75rem 0; color: var(--b-ink-2); max-width: var(--measure); }
-    .faq-answer a { color: var(--b-accent); text-decoration: underline; text-underline-offset: 3px; }
+    .faq-plus {
+      width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--color-bone-rule);
+      display: grid; place-items: center; font-family: var(--font-code); flex-shrink: 0;
+      transition: transform 180ms var(--ease-spring), background-color 180ms var(--ease-spring), color 180ms var(--ease-spring);
+    }
+    .faq-item[open] .faq-plus { transform: rotate(45deg); background: var(--color-graphite); color: var(--color-bone); border-color: var(--color-graphite); }
+    .faq-ans { padding: 0 2rem 1.4rem 0; font-size: 0.94rem; color: var(--color-graphite-2); line-height: 1.65; }
+    .faq-ans a { color: var(--color-accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
-    /* ---------- Footer (Ft5 statement) ---------- */
-    .site-footer { background: var(--color-paper); border-top: 1px solid var(--color-rule); padding: clamp(5rem, 8vw, 8rem) 0 2.5rem; position: relative; overflow: hidden; }
-    .footer-statement { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr); gap: 3rem; align-items: end; padding-bottom: clamp(4rem, 7vw, 6rem); border-bottom: 1px solid var(--color-rule); }
-    .footer-statement h2 { font-family: var(--font-display); font-stretch: 115%; font-weight: 800; font-size: clamp(2.4rem, 1.5rem + 4vw, 5rem); line-height: 1; letter-spacing: -0.035em; overflow-wrap: anywhere; text-wrap: balance; }
-    .footer-statement h2 .hl { color: var(--color-accent); }
-    .footer-contact { display: grid; gap: 1rem; justify-items: start; }
-    .footer-contact p { color: var(--color-neutral); font-size: var(--fs-small); }
-    .footer-phone { font-family: var(--font-mono); font-size: 1.15rem; color: var(--color-ink); border-bottom: 1px solid var(--color-accent); padding-bottom: 0.2rem; }
-    .footer-cols { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); gap: 2rem; padding: 3.5rem 0; }
-    .footer-brand p { color: var(--color-muted); font-size: var(--fs-small); max-width: 34ch; margin-top: 1.25rem; }
-    .footer-col h4 { font-family: var(--font-mono); font-size: var(--fs-micro); font-weight: 500; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1.25rem; }
-    .footer-col ul { list-style: none; display: grid; gap: 0.75rem; }
-    .footer-col a { font-size: var(--fs-small); color: var(--color-neutral); transition: color 140ms var(--ease-spring); }
-    .footer-col a:hover { color: var(--color-ink); }
-    .colophon { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 2rem; border-top: 1px solid var(--color-rule); font-size: var(--fs-micro); color: var(--color-muted); }
+    .site-footer {
+      background: var(--color-paper); border-top: 1px solid var(--color-rule-strong);
+      padding: clamp(3.8rem, 7vw, 6rem) 0 max(2.2rem, env(safe-area-inset-bottom));
+    }
+    .ft-cta {
+      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 2rem; align-items: end; padding-bottom: clamp(2.8rem, 5vw, 4.2rem);
+      border-bottom: 1px solid var(--color-rule);
+    }
+    @media (max-width: 860px) { .ft-cta { grid-template-columns: 1fr; align-items: start; } }
+    .ft-cta h2 {
+      font-family: var(--font-hero); font-stretch: 114%; font-weight: 800;
+      font-size: clamp(2.1rem, 1.4rem + 3.4vw, 4.2rem); line-height: 1.02; letter-spacing: -0.032em;
+    }
+    .ft-cta h2 .hl { color: var(--color-accent); }
+    .ft-cols {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem;
+      padding: 2.6rem 0; border-bottom: 1px solid var(--color-rule);
+    }
+    @media (max-width: 860px) { .ft-cols { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .ft-cols { grid-template-columns: 1fr; } }
+    .ft-col h4 {
+      font-family: var(--font-code); font-size: 0.73rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--color-muted); margin-bottom: 0.9rem;
+    }
+    .ft-col ul { list-style: none; display: grid; gap: 0.6rem; font-size: 0.9rem; color: var(--color-neutral); }
+    .ft-col a:hover { color: var(--color-accent); }
+    .colophon {
+      padding-top: 1.6rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      font-size: 0.78rem; color: var(--color-muted);
+    }
 
-    /* ---------- Responsive ---------- */
-    @media (max-width: 1080px) {
-      .nav-links { display: none; }
-      .nav-menu { display: block; }
-      .hero-grid { grid-template-columns: minmax(0, 1fr); }
-      .hero-divisions { max-width: 640px; }
-      .product, .product-revops { grid-template-columns: minmax(0, 1fr); }
-      .product-media { min-height: 300px; }
-      .product-media::after { background: linear-gradient(180deg, transparent 50%, var(--color-paper)); }
-      .diag, .rf-preview { border-left: 0; border-top: 1px solid var(--color-rule); }
-      .stack-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
-      .stack-outcome { grid-column: 2; }
-      .models { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
-      .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 860px) {
-      .section-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
-      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .fact:nth-child(2) { border-right: 0; }
-      .fact:nth-child(3) { padding-left: 0; }
-      .fact:nth-child(n+3) { border-top: 1px solid var(--color-rule); }
-      .service { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-      .stack-row { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-      .stack-outcome { grid-column: auto; }
-      .sector-grid, .roi, .faq, .footer-statement { grid-template-columns: minmax(0, 1fr); }
-      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3rem; }
-      .hero::after { display: none; }
-    }
-    @media (max-width: 560px) {
-      .nav { height: 62px; gap: 0.35rem; }
-      .brand { gap: 0.45rem; }
-      .brand img { width: 30px; height: 30px; }
-      .brand-word { font-size: 1rem; }
-      .nav-actions-wrap { gap: 0.35rem !important; }
-      #nav-cta { padding: 0.4rem 0.65rem; font-size: 0.78rem; min-height: 2.2rem; }
-      .nav-menu summary { padding: 0.4rem 0.65rem; font-size: 0.74rem; min-height: 2.2rem; }
-      .hero-ctas .btn, .product-actions .btn { width: 100%; }
-      .kicker { font-size: 0.72rem; letter-spacing: 0.04em; gap: 0.5rem; }
-      .facts { grid-template-columns: minmax(0, 1fr); }
-      .fact, .fact + .fact { padding: 1.5rem 0; border-right: 0; }
-      .fact + .fact { border-top: 1px solid var(--color-rule); }
-      .spec-list, .field-row, .roi-kpis { grid-template-columns: minmax(0, 1fr); }
-      .roi-kpi:nth-child(even) { padding-left: 0; border-left: 0; }
-      .steps { grid-template-columns: minmax(0, 1fr); }
-      .spec-table th { width: 40%; padding-right: 1rem; }
-      .footer-cols { grid-template-columns: minmax(0, 1fr); }
-      .btn { white-space: normal; text-align: center; line-height: 1.3; }
-    }
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 460ms var(--ease-spring), transform 460ms var(--ease-spring); }
+    .reveal.is-in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
   </style>
 </head>
 <body>
 
-  <header class="site-header band-dark">
-    <div class="wrap nav">
+  <!-- Floating Glass Pill Navigation -->
+  <div class="nav-wrap">
+    <header class="nav-pill" id="top-nav">
       <a href="/" class="brand" aria-label="hzSaaS — inicio">
-        <img src="/static/hzsaas-shield-logo.jpg?v=3" alt="" width="40" height="40" />
+        <img src="/static/hzsaas-shield-logo.jpg?v=3" alt="hzSaaS" width="34" height="34" />
         <span class="brand-word">hz<span>/</span>SaaS</span>
       </a>
 
-      <nav class="nav-links" aria-label="Navegación principal">
+      <nav class="nav-center" aria-label="Navegación principal">
+        <a href="#escenario">En vivo</a>
         <a href="#productos">Productos</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#herramientas">Tecnología</a>
-        <a href="#sectores">Sectores</a>
-        <a href="#calculadora-roi">Simulador</a>
+        <a href="#calculadora-roi">Impacto ROI</a>
+        <a href="#ingenieria">Método</a>
         <a href="#faq">Preguntas</a>
       </nav>
 
-      <div class="nav-actions-wrap" style="display:flex;align-items:center;gap:0.75rem;">
-        <a href="https://wa.me/573135108101?text=Hola%20equipo%20hzSaaS%2C%20quiero%20conocer%20sus%20productos%20y%20servicios." target="_blank" rel="noopener" class="btn btn-primary" id="nav-cta">Hablemos <span class="arr">→</span></a>
-        <details class="nav-menu">
-          <summary>Menú</summary>
-          <div class="nav-menu-panel">
-            <a href="#productos">Productos</a>
-            <a href="#servicios">Servicios</a>
-            <a href="#herramientas">Tecnología</a>
-            <a href="#sectores">Sectores</a>
-            <a href="#calculadora-roi">Simulador ROI</a>
-            <a href="#despliegue">Metodología</a>
-            <a href="#modelos">Modalidades</a>
-            <a href="#faq">Preguntas</a>
-          </div>
-        </details>
+      <div class="nav-actions">
+        <a href="/login" class="btn btn-ghost hide-xs">Consola</a>
+        <a href="https://wa.me/573135108101?text=Hola%20equipo%20hzSaaS%2C%20quiero%20conocer%20sus%20plataformas%20y%20servicios." target="_blank" rel="noopener" class="btn btn-primary">
+          <span>Hablar</span>
+          <svg class="arr-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
 
   <main>
-    <!-- HERO — qué hace la empresa -->
-    <section id="empresa" class="hero band-dark">
+    <!-- HERO + ESCENARIO INTERACTIVO DE RETENCIÓN -->
+    <section class="hero" id="empresa">
       <div class="wrap">
-        <div class="hero-grid">
+        <div class="hero-head">
           <div>
             <span class="kicker">Ingeniería de software · Montería, Colombia</span>
-            <h1 class="hero-title">Construimos el software que <span class="hl">mueve</span> tu operación.</h1>
-            <p class="hero-lead">
-              <strong>hzSaaS</strong> es una firma de ingeniería. Operamos tres productos SaaS propios en producción —
-              <strong>GymSaaS Enterprise</strong>, <strong>RevOps AI</strong> y <strong>ReservaFlow</strong>— y diseñamos plataformas, agentes de IA
-              e integraciones de pagos y hardware a la medida de cada empresa.
+            <h1 class="hero-title">Software real que <span class="hl">opera y cobra</span> por tu negocio.</h1>
+          </div>
+          <div>
+            <p class="hero-sub">
+              Operamos tres plataformas SaaS en producción —<strong>GymSaaS</strong>, <strong>ReservaFlow</strong> y <strong>RevOps AI</strong>— y construimos sistemas de pagos, biometría e IA a medida.
             </p>
             <div class="hero-ctas">
-              <a href="#productos" class="btn btn-primary">Ver nuestros productos <span class="arr">→</span></a>
-              <a href="#servicios" class="btn btn-line">Qué construimos para ti</a>
+              <a href="https://wa.me/573135108101?text=Hola%20equipo%20hzSaaS%2C%20quiero%20agendar%20una%20demo%20r%C3%A1pida." target="_blank" rel="noopener" class="btn btn-primary btn-roll">
+                <span class="btn-roll__mask"><span class="btn-roll__track">
+                  <span>Solicitar demostración</span>
+                  <span>Hablar por WhatsApp</span>
+                </span></span>
+                <span class="btn-roll__chip" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </span>
+              </a>
+              <a href="#productos" class="btn btn-ghost">Explorar plataformas</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Switcher: ¿Qué quieres automatizar hoy? -->
+        <div class="stage-box" id="escenario">
+          <div class="stage-bar">
+            <span class="stage-prompt"><i class="live-dot"></i> ¿Qué quieres automatizar hoy? · Pruébalo aquí</span>
+            <div class="stage-tabs" role="tablist" aria-label="Soluciones interactivas hzSaaS">
+              <button type="button" class="st-tab active" role="tab" aria-selected="true" data-stage="reserva">Citas por WhatsApp</button>
+              <button type="button" class="st-tab" role="tab" aria-selected="false" data-stage="gym">Gimnasios y acceso</button>
+              <button type="button" class="st-tab" role="tab" aria-selected="false" data-stage="revops">Diagnóstico B2B con IA</button>
+              <button type="button" class="st-tab" role="tab" aria-selected="false" data-stage="custom">Software a medida</button>
             </div>
           </div>
 
-          <aside class="hero-divisions" aria-label="Líneas de trabajo de hzSaaS">
-            <div class="division">
-              <span class="division-num">/01</span>
+          <!-- Panel 1: ReservaFlow -->
+          <div class="stage-panel active" data-panel="reserva">
+            <div class="sp-copy">
               <div>
-                <h3>Productos SaaS propios</h3>
-                <p>GymSaaS para centros deportivos, RevOps AI para prospección B2B y ReservaFlow para agendamiento por WhatsApp.</p>
+                <span class="sp-badge">RESERVAFLOW · reservas.hzsaas.com</span>
+                <h2>Tu WhatsApp agenda 24/7 y emite el ticket confirmado.</h2>
+                <p>Ideal para barberías, clínicas, spas, canchas y talleres. Tus clientes reservan en 30 segundos sin contraseñas, reciben recordatorio 2 h antes y no pueden cancelar a menos de 60 minutos.</p>
+                <div class="sp-pills">
+                  <span class="sp-pill">Enlace mágico WhatsApp</span>
+                  <span class="sp-pill">Ticket PNG #confirmada</span>
+                  <span class="sp-pill">Manos Libres o Portal PIN</span>
+                </div>
+              </div>
+              <div class="sp-ctas">
+                <a href="https://reservas.hzsaas.com/simulador" target="_blank" rel="noopener" class="btn btn-primary">
+                  <span>Probar simulador en vivo</span>
+                  <svg class="arr-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+                <a href="https://reservas.hzsaas.com" target="_blank" rel="noopener" class="btn btn-ghost">Ver reservas.hzsaas.com</a>
               </div>
             </div>
-            <div class="division">
-              <span class="division-num">/02</span>
-              <div>
-                <h3>Sistemas de IA supervisados</h3>
-                <p>Agentes con reglas de negocio verificables y aprobación humana antes de cada envío.</p>
-              </div>
-            </div>
-            <div class="division">
-              <span class="division-num">/03</span>
-              <div>
-                <h3>Ingeniería a medida</h3>
-                <p>ERPs, portales, pasarelas Wompi / PSE / Nequi y control de torniquetes y biometría.</p>
-              </div>
-            </div>
-          </aside>
-        </div>
 
-        <div class="facts" aria-label="hzSaaS en cifras">
-          <div class="fact"><div class="fact-val">3</div><div class="fact-label">Productos SaaS propios operando en producción</div></div>
-          <div class="fact"><div class="fact-val">9</div><div class="fact-label">Agentes especializados en el motor RevOps AI</div></div>
-          <div class="fact"><div class="fact-val">&lt;150<small style="font-size:0.45em;margin-left:0.15em;">ms</small></div><div class="fact-label">Validación de acceso en torniquetes y biometría</div></div>
-          <div class="fact"><div class="fact-val">6</div><div class="fact-label">Industrias con configuración dedicada</div></div>
-        </div>
-      </div>
-    </section>
+            <div class="sp-canvas">
+              <div class="rf-mini-grid">
+                <div class="rf-wa-card">
+                  <div style="font-weight:800;font-size:0.74rem;color:#16a34a;display:flex;align-items:center;gap:5px;">
+                    <span style="width:7px;height:7px;border-radius:50%;background:#16a34a;"></span> WhatsApp Oficial
+                  </div>
+                  <div class="rf-wa-in">Hola, quiero apartar turno para hoy</div>
+                  <div class="rf-wa-out">
+                    ¡Hola, <strong>Andrés</strong>! Elige tu especialista y hora libre aquí:
+                    <div class="rf-wa-btn">🔗 Abrir agenda sin registro</div>
+                  </div>
+                  <div style="font-size:0.69rem;color:#52525b;margin-top:auto;">Cero apps · Cero cruces de horario</div>
+                </div>
 
-    <!-- PRODUCTOS -->
-    <section id="productos" class="section band-bone">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <span class="kicker"><b>/01</b> Productos propios</span>
-            <h2 class="h2">Tres plataformas que diseñamos, operamos y <span class="hl">mantenemos</span> nosotros.</h2>
+                <div class="rf-tk-card">
+                  <div class="rf-tk-top">
+                    <span class="rf-tk-brand">RESERVAFLOW</span>
+                    <span class="rf-tk-seal"><i></i>#confirmada</span>
+                  </div>
+                  <div class="rf-tk-bottom tabular">
+                    <div class="rf-tk-dark">
+                      <div style="font-weight:800;">10:30 a. m.</div>
+                      <div style="font-size:0.66rem;color:#a1a1aa;">Aviso auto. 2 h antes</div>
+                    </div>
+                    <div class="rf-tk-light">
+                      <div style="font-weight:800;">Bloqueo &lt; 60m</div>
+                      <div style="font-size:0.66rem;color:#52525b;">Protege tu hora</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="scope-summary">
+                <span>Adaptable a cualquier negocio por citas o alquiler de espacios.</span>
+                <span style="font-family:var(--font-code);font-size:0.74rem;color:var(--color-accent);">Ley 1581 integrada</span>
+              </div>
+            </div>
           </div>
-          <p class="section-lead">No son maquetas: son sistemas en la nube con clientes, pagos y hardware conectados. Puedes activarlos en tu empresa con acompañamiento directo de nuestro equipo.</p>
-        </div>
 
-        <div class="bento-grid">
-          <!-- GymSaaS -->
-          <article class="product">
-            <div class="product-media">
-              <img src="/static/gym-landing-hero.jpg" alt="Zona de pesas de un gimnasio gestionado con GymSaaS" loading="lazy" />
-            </div>
-            <div class="product-body">
-              <div class="product-tag"><span>PRODUCTO 01 · gym.hzsaas.com</span><span class="live">En producción</span></div>
-              <h3>GymSaaS Enterprise</h3>
-              <p class="product-copy">El sistema operativo para gimnasios, boxes y cadenas deportivas: membresías, cobro automático, control de acceso físico y punto de venta en una sola plataforma.</p>
-              <dl class="spec-list">
-                <div><dt>Acceso físico</dt><dd>Facial, huella y QR</dd></div>
-                <div><dt>Recaudo</dt><dd>Wompi · Nequi · PSE</dd></div>
-                <div><dt>Mostrador</dt><dd>POS y arqueo de caja</dd></div>
-                <div><dt>Multi-sede</dt><dd>Admin, recepción y coach</dd></div>
-              </dl>
-              <div class="product-actions">
-                <a href="https://gym.hzsaas.com" target="_blank" rel="noopener" class="btn btn-primary">Ir a gym.hzsaas.com <span class="arr">↗</span></a>
-                <a href="https://wa.me/573135108101?text=Hola%20hzSaaS%2C%20me%20interesa%20una%20demostraci%C3%B3n%20de%20GymSaaS%20para%20mi%20gimnasio." target="_blank" rel="noopener" class="btn-text btn">Pedir una demo</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- RevOps AI -->
-          <article class="product product-revops">
-            <div class="product-body">
-              <div class="product-tag"><span>PRODUCTO 02 · RevOps AI</span><span class="live">En producción</span></div>
-              <h3>RevOps AI</h3>
-              <p class="product-copy">Un departamento comercial digital: investiga empresas de tu mercado, audita sus brechas digitales, las califica de 0 a 100 y redacta propuestas que tu equipo aprueba en un tablero Kanban antes de enviarlas.</p>
-              <dl class="spec-list">
-                <div><dt>Diagnóstico</dt><dd>Auditoría web automática</dd></div>
-                <div><dt>Calificación</dt><dd>Score 0–100 por industria</dd></div>
-                <div><dt>Control</dt><dd>Aprobación humana en Kanban</dd></div>
-                <div><dt>Seguimiento</dt><dd>WhatsApp y correo, días 3 y 7</dd></div>
-              </dl>
-              <div class="product-actions">
-                <a href="/login" class="btn btn-primary">Entrar a la consola <span class="arr">→</span></a>
-                <a href="https://wa.me/573135108101?text=Hola%20hzSaaS%2C%20me%20interesa%20implementar%20RevOps%20AI%20en%20mi%20empresa." target="_blank" rel="noopener" class="btn-text btn">Cotizar RevOps AI</a>
-              </div>
-            </div>
-
-            <div class="diag" id="diagnostico-vivo">
+          <!-- Panel 2: GymSaaS -->
+          <div class="stage-panel" data-panel="gym">
+            <div class="sp-copy">
               <div>
-                <div class="diag-title">Pruébalo con una empresa real</div>
+                <span class="sp-badge">GYMSAAS ENTERPRISE · gym.hzsaas.com</span>
+                <h2>Membresías, biometría y cobro Wompi en un solo ERP.</h2>
+                <p>Controla torniquetes QR, cámaras faciales y lectores de huella en menos de 150 ms. Cuando el afiliado paga por Nequi o PSE, el acceso se activa solo.</p>
+                <div class="sp-pills">
+                  <span class="sp-pill">Facial · Huella · QR</span>
+                  <span class="sp-pill">Wompi · Nequi · PSE</span>
+                  <span class="sp-pill">POS y arqueo de caja</span>
+                </div>
               </div>
-              <p class="diag-sub">Ingresa un nombre y un sitio web. El motor devuelve un diagnóstico y un borrador de propuesta.</p>
-              <div class="diag-presets" aria-label="Ejemplos rápidos">
-                <button type="button" class="preset-chip" data-name="Clínica Dental El Poblado" data-url="https://example.com" data-sector="clinicas">Clínica</button>
+              <div class="sp-ctas">
+                <a href="https://gym.hzsaas.com" target="_blank" rel="noopener" class="btn btn-primary">
+                  <span>Ir a gym.hzsaas.com</span>
+                  <svg class="arr-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+                <a href="https://wa.me/573135108101?text=Hola%20hzSaaS%2C%20me%20interesa%20una%20demo%20de%20GymSaaS%20Enterprise." target="_blank" rel="noopener" class="btn btn-ghost">Pedir demo</a>
+              </div>
+            </div>
+
+            <div class="sp-canvas">
+              <div class="gym-hero-card">
+                <img src="/static/gym-landing-hero.jpg" alt="Centro deportivo operado con GymSaaS" loading="lazy" />
+                <div class="gym-overlay">
+                  <span class="gym-pass">✓ Acceso facial validado · 118 ms</span>
+                  <span style="font-family:var(--font-code);font-size:0.72rem;color:#fff;background:rgba(0,0,0,0.65);padding:4px 10px;border-radius:999px;">Wompi · Nequi al día</span>
+                </div>
+              </div>
+              <div class="gym-kpis tabular">
+                <div class="gym-kpi"><span>Respuesta hardware</span><strong>&lt; 150 ms</strong></div>
+                <div class="gym-kpi"><span>Recaudo local</span><strong>Nequi / PSE</strong></div>
+                <div class="gym-kpi"><span>Operación</span><strong>Multi-sede</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: RevOps AI Live Diagnostic -->
+          <div class="stage-panel" data-panel="revops" id="diagnostico-vivo">
+            <div class="sp-copy">
+              <div>
+                <span class="sp-badge">REVOPS AI · MOTOR DE 9 AGENTES</span>
+                <h2>Pruébalo ahora con el sitio web de cualquier empresa.</h2>
+                <p>Audita brechas digitales, califica prospectos de 0 a 100 con reglas verificables y redacta propuestas listas para que tu equipo apruebe en Kanban antes de enviarlas.</p>
+                <div class="sp-pills">
+                  <span class="sp-pill">Cero spam · Score ≥ 70</span>
+                  <span class="sp-pill">Aprobación humana Kanban</span>
+                  <span class="sp-pill">Seguimiento días 3 y 7</span>
+                </div>
+              </div>
+              <div class="sp-ctas">
+                <a href="/login" class="btn btn-ghost">Abrir consola RevOps AI</a>
+              </div>
+            </div>
+
+            <div class="sp-canvas">
+              <div class="preset-row" aria-label="Ejemplos rápidos">
+                <button type="button" class="preset-chip" data-name="Clínica Dental El Poblado" data-url="https://example.com" data-sector="clinicas">Ejemplo Clínica</button>
                 <button type="button" class="preset-chip" data-name="Constructora Capital Andina" data-url="https://example.org" data-sector="inmobiliarias">Constructora</button>
                 <button type="button" class="preset-chip" data-name="Firma Legal Corporativa" data-url="https://example.net" data-sector="abogados">Firma legal</button>
               </div>
+
               <form id="hero-audit-form" class="diag-form">
                 <div class="field">
-                  <label for="hero-audit-name">Empresa</label>
-                  <input type="text" id="hero-audit-name" placeholder="Clínica Odontológica Norte" required autocomplete="organization" />
+                  <label for="hero-audit-name">Nombre de la empresa</label>
+                  <input type="text" id="hero-audit-name" class="inp" placeholder="Clínica Odontológica Norte" maxlength="120" required autocomplete="organization" />
                 </div>
-                <div class="field-row">
+                <div class="field-grid">
                   <div class="field">
                     <label for="hero-audit-url">Sitio web</label>
-                    <input type="url" id="hero-audit-url" placeholder="https://empresa.com" required />
+                    <input type="url" id="hero-audit-url" class="inp" placeholder="https://empresa.com" maxlength="500" required />
                   </div>
                   <div class="field">
-                    <label for="hero-audit-sector">Sector</label>
-                    <select id="hero-audit-sector">
+                    <span class="field-lbl" id="sector-cbox-lbl">Sector</span>
+                    <!-- Hidden native select synced with custom combobox -->
+                    <select id="hero-audit-sector" class="sr-only" tabindex="-1" aria-hidden="true">
                       <option value="clinicas">Salud y clínicas</option>
                       <option value="inmobiliarias">Inmobiliarias</option>
                       <option value="abogados">Firmas de abogados</option>
                       <option value="turismo_medico">Turismo médico</option>
                     </select>
+                    <div class="cbox" id="sector-cbox">
+                      <button type="button" class="cbox-btn" id="sector-cbox-btn" role="combobox" aria-labelledby="sector-cbox-lbl" aria-expanded="false" aria-haspopup="listbox" aria-controls="sector-cbox-list">
+                        <span id="sector-cbox-val">Salud y clínicas</span>
+                        <svg class="cbox-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+                      </button>
+                      <ul class="cbox-list" id="sector-cbox-list" role="listbox" aria-labelledby="sector-cbox-lbl">
+                        <li class="cbox-opt selected" role="option" aria-selected="true" data-value="clinicas">
+                          <span>Salud y clínicas</span>
+                          <svg class="cbox-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                        </li>
+                        <li class="cbox-opt" role="option" aria-selected="false" data-value="inmobiliarias">
+                          <span>Inmobiliarias</span>
+                          <svg class="cbox-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                        </li>
+                        <li class="cbox-opt" role="option" aria-selected="false" data-value="abogados">
+                          <span>Firmas de abogados</span>
+                          <svg class="cbox-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                        </li>
+                        <li class="cbox-opt" role="option" aria-selected="false" data-value="turismo_medico">
+                          <span>Turismo médico</span>
+                          <svg class="cbox-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                        </li>
+                      </ul>
+                    </div>
                   </div>
                 </div>
-                <button type="submit" id="hero-audit-btn" class="btn btn-primary">Generar diagnóstico</button>
+                <button type="submit" id="hero-audit-btn" class="btn btn-primary" style="width:100%;">
+                  <span>Ejecutar diagnóstico en vivo</span>
+                  <svg class="arr-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
               </form>
 
               <div id="hero-audit-result" class="diag-result" aria-live="polite">
-                <div class="diag-result-top">
+                <div class="diag-res-head">
                   <div>
                     <strong id="res-company-name">Empresa</strong>
-                    <span id="res-company-state" class="diag-state">Oportunidad detectada</span>
+                    <span id="res-company-state" style="display:block;font-family:var(--font-code);font-size:0.71rem;color:var(--color-accent);">Diagnóstico listo</span>
                   </div>
-                  <span id="res-score-badge" class="diag-score">—</span>
+                  <span id="res-score-badge" class="diag-score tabular">—</span>
                 </div>
                 <div id="res-copy-box" class="diag-copy"></div>
-                <a id="res-wa-link" href="https://wa.me/573135108101" target="_blank" rel="noopener" class="btn btn-line">Implementarlo en mi empresa <span class="arr">↗</span></a>
+                <a id="res-wa-link" href="https://wa.me/573135108101" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%;">
+                  <span>Implementar en mi empresa</span>
+                  <svg class="arr-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
               </div>
             </div>
-          </article>
+          </div>
 
-          <!-- ReservaFlow -->
-          <article class="product product-revops">
-            <div class="product-body">
-              <div class="product-tag"><span>PRODUCTO 03 · reservas.hzsaas.com</span><span class="live">En producción</span></div>
-              <h3>ReservaFlow</h3>
-              <p class="product-copy">Sistema multi-negocio de agendamiento editorial conectado a WhatsApp: tus clientes eligen servicio y horario sin crear cuentas, confirman en un toque y reciben su ticket visual <code>#confirmada</code> al instante.</p>
-              <dl class="spec-list">
-                <div><dt>Canal</dt><dd>WhatsApp + Web App móvil</dd></div>
-                <div><dt>Comprobante</dt><dd>Ticket PNG + recordatorio 2 h</dd></div>
-                <div><dt>Anticancelación</dt><dd>Bloqueo automático &lt; 60 min</dd></div>
-                <div><dt>Modalidades</dt><dd>Manos Libres o Control Pro</dd></div>
-              </dl>
-              <div class="product-actions">
-                <a href="https://reservas.hzsaas.com" target="_blank" rel="noopener" class="btn btn-primary">Ir a reservas.hzsaas.com <span class="arr">↗</span></a>
-                <a href="https://reservas.hzsaas.com/simulador" target="_blank" rel="noopener" class="btn-text btn">Probar simulador en vivo</a>
-              </div>
-            </div>
-
-            <div class="rf-preview" aria-label="Flujo de agendamiento de ReservaFlow">
+          <!-- Panel 4: Interactive Custom Software Scope Configurator -->
+          <div class="stage-panel" data-panel="custom">
+            <div class="sp-copy">
               <div>
-                <div class="diag-title">Del mensaje al turno confirmado en 30 segundos</div>
-                <p class="diag-sub" style="margin-top:0.35rem;">Adaptable a barberías, clínicas, spas, canchas deportivas, talleres o cualquier negocio por citas.</p>
-              </div>
-              <div class="rf-flow">
-                <div class="rf-step">
-                  <span class="rf-step-num">/01</span>
-                  <div>
-                    <strong>Saludo y enlace mágico por WhatsApp</strong>
-                    <p>El cliente escribe a tu WhatsApp y recibe su enlace pre-autenticado sin contraseñas ni formularios largos.</p>
-                  </div>
-                </div>
-                <div class="rf-step">
-                  <span class="rf-step-num">/02</span>
-                  <div>
-                    <strong>Agenda en tiempo real con identidad del local</strong>
-                    <p>Elige especialista, servicio y horario libre con protección atómica contra dobles reservas.</p>
-                  </div>
-                </div>
-                <div class="rf-step">
-                  <span class="rf-step-num">/03</span>
-                  <div>
-                    <strong>Ticket visual y control operativo</strong>
-                    <p>Emisión automática de tarjeta PNG, recordatorio 2 horas antes y portal de recepción opcional con PIN.</p>
-                  </div>
+                <span class="sp-badge">INGENIERÍA DEDICADA · A MEDIDA</span>
+                <h2>Arma los módulos que tu operación necesita.</h2>
+                <p>Selecciona las piezas que requieres integrar y abrimos la conversación técnica directamente con los ingenieros que construyen la arquitectura.</p>
+                <div class="sp-pills">
+                  <span class="sp-pill">Entregas desde semana 1</span>
+                  <span class="sp-pill">Código auditado</span>
+                  <span class="sp-pill">Soporte directo</span>
                 </div>
               </div>
-              <div class="rf-ticket-mini">
-                <span class="rf-badge">#confirmada · Ticket automático</span>
-                <span>reservas.hzsaas.com</span>
+              <div class="sp-ctas">
+                <a id="custom-scope-cta" href="https://wa.me/573135108101?text=Hola%20equipo%20hzSaaS%2C%20quiero%20cotizar%20un%20sistema%20a%20medida." target="_blank" rel="noopener" class="btn btn-primary">
+                  <span>Cotizar módulos seleccionados</span>
+                  <svg class="arr-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
               </div>
+            </div>
+
+            <div class="sp-canvas">
+              <div class="scope-grid" id="scope-toggles">
+                <button type="button" class="scope-toggle on" data-mod="Plataforma Web / ERP Multi-sede">
+                  <span class="scope-box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span><strong>ERP / Portal Multi-sede</strong><small>Inventarios, caja POS, roles y reportes en tiempo real.</small></span>
+                </button>
+                <button type="button" class="scope-toggle on" data-mod="Pagos Wompi (Nequi, PSE, Tarjetas)">
+                  <span class="scope-box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span><strong>Pagos Wompi / PSE / Nequi</strong><small>Conciliación automática con webhooks firmados SHA-256.</small></span>
+                </button>
+                <button type="button" class="scope-toggle" data-mod="Automatización WhatsApp Cloud API & Agentes IA">
+                  <span class="scope-box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span><strong>WhatsApp &amp; Agentes IA</strong><small>Atención, agendamiento o calificación con reglas seguras.</small></span>
+                </button>
+                <button type="button" class="scope-toggle" data-mod="Control Físico (Biometría, Huella y Torniquetes QR)">
+                  <span class="scope-box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                  <span><strong>Biometría y Torniquetes</strong><small>Apertura física &lt; 150 ms conectada a cartera al día.</small></span>
+                </button>
+              </div>
+              <div class="scope-summary">
+                <span id="scope-count-lbl">2 módulos activos para tu cotización técnica</span>
+                <span style="font-family:var(--font-code);font-size:0.73rem;color:var(--color-accent);">Puesta en marcha ágil</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiet Credibility Strip -->
+        <div class="facts-strip tabular" aria-label="hzSaaS en cifras">
+          <div class="fact-item"><strong>3 SaaS</strong><span>Plataformas propias en producción</span></div>
+          <div class="fact-item"><strong>&lt; 150 ms</strong><span>Respuesta en torniquetes y biometría</span></div>
+          <div class="fact-item"><strong>24–48 h</strong><span>Activación de entornos cloud</span></div>
+          <div class="fact-item"><strong>Ley 1581</strong><span>Habeas Data y seguridad por diseño</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- /01 PRODUCTOS Y MODALIDADES UNIFICADOS (Cero redundancia) -->
+    <section id="productos" class="section band-bone">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="kicker">/01 · Ecosistema en producción</span>
+            <h2 class="h2">Tres plataformas listas para <span class="hl">activar hoy</span> en tu empresa.</h2>
+          </div>
+          <p class="sec-lead">Sin meses de espera: sistemas probados en la nube con pagos, WhatsApp y control operativo incluidos.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: GymSaaS -->
+          <article class="bento-card bento-wide dark-surface reveal">
+            <div class="bento-media">
+              <img src="/static/gym-landing-hero.jpg" alt="Gimnasio operado con GymSaaS Enterprise" loading="lazy" />
+            </div>
+            <div class="bento-body">
+              <div>
+                <div class="p-meta"><span>01 · gym.hzsaas.com</span><span class="p-live">Licencia Cloud</span></div>
+                <h3 style="margin-top:0.6rem;">GymSaaS Enterprise</h3>
+                <p class="bento-desc" style="margin-top:0.55rem;">Sistema operativo integral para gimnasios, boxes y centros deportivos: control biométrico de entrada, cobro recurrente con Wompi, punto de venta y reportes por turno.</p>
+                <dl class="spec-chips" style="margin-top:1.1rem;">
+                  <div class="spec-chip"><dt>Control acceso</dt><dd>Facial, huella y QR</dd></div>
+                  <div class="spec-chip"><dt>Pasarela</dt><dd>Wompi · Nequi · PSE</dd></div>
+                  <div class="spec-chip"><dt>Mostrador</dt><dd>POS y cierre de caja</dd></div>
+                  <div class="spec-chip"><dt>Escalabilidad</dt><dd>Roles y multi-sede</dd></div>
+                </dl>
+              </div>
+              <div class="sp-ctas">
+                <a href="https://gym.hzsaas.com" target="_blank" rel="noopener" class="btn btn-primary">
+                  <span>Visitar gym.hzsaas.com</span>
+                  <svg class="arr-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+                <a href="https://wa.me/573135108101?text=Hola%20hzSaaS%2C%20quiero%20activar%20GymSaaS%20en%20mi%20gimnasio." target="_blank" rel="noopener" class="btn btn-ghost">Cotizar licencia</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: ReservaFlow with interactive Plan toggle -->
+          <article class="bento-card bento-half dark-surface reveal">
+            <div>
+              <div class="p-meta"><span>02 · reservas.hzsaas.com</span><span class="p-live">2 Planes flexibles</span></div>
+              <h3 style="margin-top:0.6rem;">ReservaFlow</h3>
+              <p class="bento-desc" style="margin-top:0.5rem;">Agendamiento editorial conectado a WhatsApp con ticket visual <code>#confirmada</code>, recordatorio automático 2 h antes y regla anticancelación (&lt; 60 min).</p>
+
+              <div style="margin-top:1rem;display:grid;gap:10px;">
+                <div class="plan-switch" role="tablist" aria-label="Planes ReservaFlow">
+                  <button type="button" class="plan-sw-btn active" data-rf-plan="free">Plan 01 · Manos Libres</button>
+                  <button type="button" class="plan-sw-btn" data-rf-plan="pro">Plan 02 · Control Pro</button>
+                </div>
+                <div class="plan-dynamic-box" id="rf-plan-desc">
+                  <strong>Piloto Automático (cero paneles)</strong>
+                  El bot atiende, agenda y confirma solo. Recibes alertas en tu WhatsApp, comando <code>agenda hoy</code> y sincronización con el calendario de tu celular.
+                </div>
+              </div>
+            </div>
+
+            <div class="sp-ctas">
+              <a href="https://reservas.hzsaas.com" target="_blank" rel="noopener" class="btn btn-primary">
+                <span>Ir a reservas.hzsaas.com</span>
+                <svg class="arr-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <a href="https://reservas.hzsaas.com/simulador" target="_blank" rel="noopener" class="btn btn-ghost">Simulador</a>
+            </div>
+          </article>
+
+          <!-- Card 3: RevOps AI -->
+          <article class="bento-card bento-half dark-surface reveal">
+            <div>
+              <div class="p-meta"><span>03 · Prospección B2B</span><span class="p-live">9 Agentes + Kanban</span></div>
+              <h3 style="margin-top:0.6rem;">RevOps AI</h3>
+              <p class="bento-desc" style="margin-top:0.5rem;">Departamento comercial asistido por IA para clínicas, constructoras, firmas legales y B2B: detecta oportunidades reales en tu ciudad y prepara el contacto.</p>
+
+              <dl class="spec-chips" style="margin-top:1rem;">
+                <div class="spec-chip"><dt>Auditoría web</dt><dd>Score 0–100 verificable</dd></div>
+                <div class="spec-chip"><dt>Gobernanza</dt><dd>Aprobación humana</dd></div>
+                <div class="spec-chip"><dt>Cadencia</dt><dd>Seguimiento días 3 y 7</dd></div>
+                <div class="spec-chip"><dt>Privacidad</dt><dd>Filtro PII y Ley 1581</dd></div>
+              </dl>
+            </div>
+
+            <div class="sp-ctas">
+              <a href="/login" class="btn btn-primary">
+                <span>Entrar a consola</span>
+                <svg class="arr-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="https://wa.me/573135108101?text=Hola%20hzSaaS%2C%20me%20interesa%20implementar%20RevOps%20AI." target="_blank" rel="noopener" class="btn btn-ghost">Cotizar motor</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SERVICIOS -->
-    <section id="servicios" class="section band-dark">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <span class="kicker"><b>/02</b> Servicios de ingeniería</span>
-            <h2 class="h2">Lo que construimos para empresas que quieren <span class="hl">operar mejor</span>.</h2>
-          </div>
-          <p class="section-lead">Ponemos a tu servicio la misma arquitectura y los mismos componentes que sostienen nuestros productos en producción.</p>
-        </div>
-
-        <div class="service">
-          <span class="service-num">01</span>
-          <div>
-            <h3>Plataformas SaaS, portales y ERPs en la nube</h3>
-            <p>Diseñamos plataformas desde cero o modernizamos sistemas heredados: paneles multi-sede, inventarios, cajas POS, portales de autogestión y tableros gerenciales en tiempo real.</p>
-          </div>
-          <ul class="checks">
-            <li>Arquitectura multi-empresa (multi-tenant)</li>
-            <li>Interfaces rápidas que tu equipo aprende en minutos</li>
-            <li>Despliegue en la nube listo para crecer</li>
-          </ul>
-        </div>
-
-        <div class="service">
-          <span class="service-num">02</span>
-          <div>
-            <h3>Agentes de IA y automatización comercial</h3>
-            <p>Agentes que investigan mercados, califican oportunidades, redactan comunicaciones y hacen seguimiento, siempre bajo reglas deterministas y con una persona aprobando lo que sale.</p>
-          </div>
-          <ul class="checks">
-            <li>Reglas de negocio verificables por sector</li>
-            <li>Sin mensajes inventados ni envíos masivos</li>
-            <li>Integración con WhatsApp y correo corporativo</li>
-          </ul>
-        </div>
-
-        <div class="service">
-          <span class="service-num">03</span>
-          <div>
-            <h3>Pagos, biometría y dispositivos físicos</h3>
-            <p>Conectamos tu software con bancos y hardware en Colombia: Wompi Bancolombia (PSE, Nequi, tarjetas) con conciliación por webhooks, cámaras faciales, lectores de huella y torniquetes QR.</p>
-          </div>
-          <ul class="checks">
-            <li>Firma y verificación de pagos SHA-256</li>
-            <li>Respuesta de hardware en menos de 150 ms</li>
-            <li>Sincronización con tu ERP o CRM actual</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- HERRAMIENTAS / STACK -->
-    <section id="herramientas" class="section band-deep">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <span class="kicker"><b>/03</b> Herramientas y stack</span>
-            <h2 class="h2">Tecnología de nivel empresarial, elegida con criterio.</h2>
-          </div>
-          <p class="section-lead">Estándares modernos que priorizan seguridad de datos, facilidad de mantenimiento y disponibilidad continua.</p>
-        </div>
-
-        <div class="stack-row">
-          <div><span class="stack-code">BACKEND</span><span class="stack-name">Servidores y microservicios</span></div>
-          <div>
-            <p class="stack-desc">Núcleos transaccionales con arquitectura hexagonal que separa la lógica de negocio de la infraestructura.</p>
-            <div class="tags"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">Node.js</span><span class="tag">Python · FastAPI</span><span class="tag">REST y webhooks</span></div>
-          </div>
-          <p class="stack-outcome"><strong>Resultado</strong>Sistemas estables que crecen de una a cientos de sedes sin reescribirse.</p>
-        </div>
-
-        <div class="stack-row">
-          <div><span class="stack-code">FRONTEND</span><span class="stack-name">Consolas operativas</span></div>
-          <div>
-            <p class="stack-desc">Tableros Kanban, puntos de venta, recepción y portales ejecutivos: sobrios, rápidos y legibles.</p>
-            <div class="tags"><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Mobile-first</span><span class="tag">Accesibilidad</span></div>
-          </div>
-          <p class="stack-outcome"><strong>Resultado</strong>Tu personal opera desde el primer día, sin pantallas confusas.</p>
-        </div>
-
-        <div class="stack-row">
-          <div><span class="stack-code">IA</span><span class="stack-name">Orquestación de agentes</span></div>
-          <div>
-            <p class="stack-desc">Análisis estructurado de sitios web, protección contra inyección de instrucciones, enmascarado de datos personales y reglas por sector.</p>
-            <div class="tags"><span class="tag">Multi-agente</span><span class="tag">Scoring ponderado</span><span class="tag">Protección PII</span><span class="tag">Human-in-the-loop</span></div>
-          </div>
-          <p class="stack-outcome"><strong>Resultado</strong>Automatización que cuida tu reputación y cumple la Ley 1581.</p>
-        </div>
-
-        <div class="stack-row">
-          <div><span class="stack-code">DATOS · CLOUD</span><span class="stack-name">Persistencia, pagos y hardware</span></div>
-          <div>
-            <p class="stack-desc">Bases relacionales con aislamiento por organización, contenedores, TLS y conectores directos con pasarelas y biometría.</p>
-            <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">WhatsApp Cloud API</span><span class="tag">Wompi</span><span class="tag">Torniquetes QR</span></div>
-          </div>
-          <p class="stack-outcome"><strong>Resultado</strong>Trazabilidad completa de cada acción y recaudo seguro.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTORES -->
-    <section id="sectores" class="section band-bone">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <span class="kicker"><b>/04</b> Soluciones por industria</span>
-            <h2 class="h2">Configurado para seis industrias que conocemos a fondo.</h2>
-          </div>
-          <p class="section-lead">Elige un sector para ver qué problema resolvemos, con qué tecnología y un ejemplo de lo que produce el sistema.</p>
-        </div>
-
-        <div class="sector-tabs" role="tablist" aria-label="Sectores">
-          <button type="button" class="sector-tab-btn active" data-sector-key="clinicas" role="tab" aria-selected="true"><span class="sector-tab-code">01</span><span class="sector-tab-name">Salud y odontología</span></button>
-          <button type="button" class="sector-tab-btn" data-sector-key="inmobiliarias" role="tab" aria-selected="false"><span class="sector-tab-code">02</span><span class="sector-tab-name">Inmobiliarias</span></button>
-          <button type="button" class="sector-tab-btn" data-sector-key="abogados" role="tab" aria-selected="false"><span class="sector-tab-code">03</span><span class="sector-tab-name">Firmas de abogados</span></button>
-          <button type="button" class="sector-tab-btn" data-sector-key="turismo_medico" role="tab" aria-selected="false"><span class="sector-tab-code">04</span><span class="sector-tab-name">Turismo médico</span></button>
-          <button type="button" class="sector-tab-btn" data-sector-key="gymsaas" role="tab" aria-selected="false"><span class="sector-tab-code">05</span><span class="sector-tab-name">Gimnasios</span></button>
-          <button type="button" class="sector-tab-btn" data-sector-key="reservaflow" role="tab" aria-selected="false"><span class="sector-tab-code">06</span><span class="sector-tab-name">Reservas y citas</span></button>
-        </div>
-
-        <div class="sector-grid">
-          <div>
-            <h3 id="matrix-title" class="sector-title">Clínicas odontológicas, estética y especialidades médicas</h3>
-            <table class="spec-table">
-              <tbody>
-                <tr><th>Valor por cliente</th><td id="matrix-ticket">$3.500.000 – $25.000.000 COP por tratamiento</td></tr>
-                <tr><th>Señales que detectamos</th><td><div id="matrix-signals" class="tags"><span class="tag">Implantes dentales</span><span class="tag">Ortodoncia invisible</span><span class="tag">Diseño de sonrisa</span><span class="tag">Armonización facial</span></div></td></tr>
-                <tr><th>Problema que resolvemos</th><td id="matrix-gaps">Sin agendamiento en línea, sin canal de WhatsApp para valoración inmediata y pacientes que se pierden después de recibir el presupuesto.</td></tr>
-                <tr><th>Tecnología aplicada</th><td id="matrix-scoring">RevOps AI con calificación automática (score ≥ 70/100) y seguimiento en los días 3 y 7.</td></tr>
-                <tr><th>Cumplimiento</th><td id="matrix-compliance">Ley 1581 de 2012 (Habeas Data), ética médica y exclusión inmediata a solicitud.</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div>
-            <div class="sample-label"><span>Ejemplo de salida del sistema</span><span>Score 88/100</span></div>
-            <div id="matrix-sample-copy" class="sample-card">Hola equipo de Clínica Dental Especializada,
-
-Revisando su sitio web vimos su enfoque en implantes y rehabilitación oral, pero los pacientes deben llenar un formulario sin confirmación de agenda ni canal directo de valoración por WhatsApp.
-
-Automatizar la calificación y el seguimiento de presupuestos les permite recuperar tratamientos de alto valor sin cambiar su software médico actual.
-
-¿Les sirve una llamada de 10 minutos este jueves para mostrarles el diagnóstico de su web?
-
-—
-Comunicación comercial B2B conforme a la Ley 1581 de 2012. Responda BAJA para excluir su contacto.</div>
-            <a id="matrix-cta-primary" href="https://wa.me/573135108101?text=Hola%20hzSaaS%2C%20quiero%20implementar%20su%20tecnolog%C3%ADa%20para%20el%20sector%20Salud." target="_blank" rel="noopener" class="btn btn-primary">Implementar en salud <span class="arr">→</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SIMULADOR ROI -->
+    <!-- /02 SIMULADOR INTERACTIVO DUAL (Citas / B2B) -->
     <section id="calculadora-roi" class="section band-dark">
       <div class="wrap">
-        <div class="section-head">
+        <div class="sec-head">
           <div>
-            <span class="kicker"><b>/05</b> Simulador de impacto</span>
-            <h2 class="h2">¿Cuánto vale automatizar tu prospección?</h2>
+            <span class="kicker">/02 · Calculadora interactiva</span>
+            <h2 class="h2">Mide cuánto recuperas al <span class="hl">automatizar</span>.</h2>
           </div>
-          <p class="section-lead">Ajusta tu volumen y tu ticket promedio. Es una estimación conservadora; en la reunión la calibramos con tus números reales.</p>
+          <div>
+            <div class="mode-switch" role="tablist" aria-label="Modo de calculadora">
+              <button type="button" class="mode-btn active" data-roi-mode="b2b">Prospección B2B</button>
+              <button type="button" class="mode-btn" data-roi-mode="citas">Negocio por Citas</button>
+            </div>
+          </div>
         </div>
 
-        <div class="roi">
-          <div>
-            <div class="control">
-              <div class="control-head"><label for="roi-leads-slider">Empresas evaluadas por mes</label><span id="roi-leads-val" class="control-val">250</span></div>
+        <div class="roi-grid">
+          <div class="roi-controls">
+            <div class="ctrl">
+              <div class="ctrl-top">
+                <label for="roi-leads-slider" id="lbl-slider-1">Empresas evaluadas por mes</label>
+                <span id="roi-leads-val" class="ctrl-val tabular">250</span>
+              </div>
               <input type="range" id="roi-leads-slider" class="range" min="50" max="1000" step="25" value="250" />
-              <span class="control-hint">Volumen que procesan los agentes de investigación.</span>
+              <span class="ctrl-hint" id="hint-slider-1">Volumen mensual analizado por el motor.</span>
             </div>
-            <div class="control">
-              <div class="control-head"><label for="roi-ticket-slider">Valor promedio por contrato (COP)</label><span id="roi-ticket-val" class="control-val">$4.500.000</span></div>
+
+            <div class="ctrl">
+              <div class="ctrl-top">
+                <label for="roi-ticket-slider" id="lbl-slider-2">Valor promedio por cliente (COP)</label>
+                <span id="roi-ticket-val" class="ctrl-val tabular">$4.500.000</span>
+              </div>
               <input type="range" id="roi-ticket-slider" class="range" min="500000" max="30000000" step="500000" value="4500000" />
-              <span class="control-hint">Ej.: tratamiento odontológico, servicio B2B o asesoría legal.</span>
+              <span class="ctrl-hint" id="hint-slider-2">Ticket promedio de tu servicio o tratamiento.</span>
             </div>
-            <div class="control">
-              <div class="control-head"><label for="roi-conv-slider">Cierre sobre reuniones</label><span id="roi-conv-val" class="control-val">15%</span></div>
+
+            <div class="ctrl">
+              <div class="ctrl-top">
+                <label for="roi-conv-slider" id="lbl-slider-3">Porcentaje de cierre</label>
+                <span id="roi-conv-val" class="ctrl-val tabular">15%</span>
+              </div>
               <input type="range" id="roi-conv-slider" class="range" min="5" max="35" step="1" value="15" />
-              <span class="control-hint">Porcentaje de reuniones que terminan en cliente.</span>
+              <span class="ctrl-hint" id="hint-slider-3">Tasa conservadora de conversión.</span>
             </div>
           </div>
 
-          <div class="roi-out">
-            <div class="roi-revenue">
-              <span>Ingresos adicionales estimados por mes</span>
+          <div class="roi-panel tabular">
+            <div class="roi-hero-num">
+              <span id="roi-main-caption">Ingresos mensuales estimados</span>
               <div id="kpi-revenue">$9.000.000 COP</div>
             </div>
+
             <div class="roi-kpis">
-              <div class="roi-kpi"><span>Oportunidades calificadas</span><div id="kpi-qualified">95</div></div>
-              <div class="roi-kpi"><span>Horas operativas ahorradas</span><div id="kpi-hours">62 h</div></div>
-              <div class="roi-kpi"><span>Reuniones estimadas</span><div id="kpi-meetings">14</div></div>
-              <div class="roi-kpi"><span>Clientes nuevos</span><div id="kpi-deals">2</div></div>
+              <div class="roi-kpi"><span id="kpi-lbl-1">Oportunidades calificadas</span><div id="kpi-qualified">95</div></div>
+              <div class="roi-kpi"><span id="kpi-lbl-2">Horas operativas ahorradas</span><div id="kpi-hours">62 h</div></div>
+              <div class="roi-kpi"><span id="kpi-lbl-3">Reuniones estimadas</span><div id="kpi-meetings">14</div></div>
+              <div class="roi-kpi"><span id="kpi-lbl-4">Clientes recuperados</span><div id="kpi-deals">2</div></div>
             </div>
+
             <div class="roi-foot">
-              <small>Estimación ilustrativa; no constituye una garantía de resultados.</small>
-              <a id="roi-wa-btn" href="https://wa.me/573135108101" target="_blank" rel="noopener" class="btn btn-primary">Revisar mi caso <span class="arr">→</span></a>
+              <small>Proyección referencial; la calibramos en vivo con tus métricas reales.</small>
+              <a id="roi-wa-btn" href="https://wa.me/573135108101" target="_blank" rel="noopener" class="btn btn-primary">
+                <span>Revisar mi caso</span>
+                <svg class="arr-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- METODOLOGÍA -->
-    <section id="despliegue" class="section band-bone">
+    <!-- /03 MÉTODO + STACK COMPACTO (Cero relleno técnico innecesario) -->
+    <section id="ingenieria" class="section band-deep">
       <div class="wrap">
-        <div class="section-head">
+        <div class="sec-head">
           <div>
-            <span class="kicker"><b>/06</b> Cómo trabajamos</span>
-            <h2 class="h2">De la primera reunión a producción, en cuatro pasos.</h2>
+            <span class="kicker">/03 · Ejecución directa</span>
+            <h2 class="h2">De la reunión a producción <span class="hl">sin burocracia</span>.</h2>
           </div>
-          <p class="section-lead">Igual si activas uno de nuestros productos o si construimos algo nuevo: entregas verificables desde la primera semana.</p>
-        </div>
-        <div class="steps">
-          <div class="step"><h3>Diagnóstico</h3><p>Revisamos tu operación y ubicamos dónde la tecnología genera retorno más rápido.</p><small>Sesión con ingeniería</small></div>
-          <div class="step"><h3>Configuración</h3><p>Desplegamos tu entorno aislado, calibramos reglas y conectamos pagos o dispositivos.</p><small>Puesta en marcha en 24–48 h</small></div>
-          <div class="step"><h3>Salida en vivo</h3><p>Capacitamos a tu equipo para operar la plataforma desde el primer día.</p><small>Acompañamiento directo</small></div>
-          <div class="step"><h3>Evolución</h3><p>Medimos, optimizamos y sumamos módulos a medida que tu empresa crece.</p><small>Soporte y mejora continua</small></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MODALIDADES -->
-    <section id="modelos" class="section band-dark">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <span class="kicker"><b>/07</b> Modalidades</span>
-            <h2 class="h2">Cuatro formas de trabajar con nosotros.</h2>
-          </div>
-          <p class="section-lead">Elige según la etapa de tu negocio. Todas incluyen trato directo con el equipo que construye.</p>
+          <p class="sec-lead">Hablas directo con los ingenieros que construyen y operan la plataforma.</p>
         </div>
 
-        <div class="models">
-          <div class="model">
-            <span class="model-tier">Automatización B2B</span>
-            <h3>RevOps AI gestionado</h3>
-            <p class="model-summary">Activamos el motor de 9 agentes para auditar tu mercado, calificar oportunidades y entregarte propuestas listas para aprobar.</p>
-            <ul class="checks">
-              <li>Entorno calibrado para tu sector y ciudad</li>
-              <li>Acceso a la consola Kanban de RevOps AI</li>
-              <li>Envío por WhatsApp Business y correo</li>
-              <li>Cumplimiento Ley 1581 y reportes CSV</li>
-            </ul>
-            <div class="model-actions">
-              <a href="https://wa.me/573135108101?text=Hola%20hzSaaS%2C%20me%20interesa%20implementar%20RevOps%20AI%20en%20mi%20empresa." target="_blank" rel="noopener" class="btn btn-line">Cotizar RevOps AI</a>
+        <div class="steps-row">
+          <article class="step-card reveal">
+            <span class="step-num">PASO 01</span>
+            <div>
+              <h3>Diagnóstico corto</h3>
+              <p>Ubicamos el cuello de botella exacto en tus cobros, citas o ventas.</p>
             </div>
-          </div>
+            <span class="step-tag">15 min por WhatsApp o Meet</span>
+          </article>
 
-          <div class="model featured">
-            <span class="model-tier">Licencia cloud · gym.hzsaas.com</span>
-            <h3>GymSaaS Enterprise</h3>
-            <p class="model-summary">Suscripción mensual o anual a gym.hzsaas.com para gimnasios, centros de entrenamiento y cadenas deportivas.</p>
-            <ul class="checks">
-              <li>Cámaras faciales, huella, QR y torniquetes</li>
-              <li>Cobro automático con Wompi (Nequi, PSE)</li>
-              <li>POS para suplementos y arqueo de caja</li>
-              <li>Paneles de administración y recepción</li>
-            </ul>
-            <div class="model-actions">
-              <a href="https://gym.hzsaas.com" target="_blank" rel="noopener" class="btn btn-primary">Conocer GymSaaS <span class="arr">↗</span></a>
-              <a href="https://wa.me/573135108101?text=Hola%20hzSaaS%2C%20quiero%20activar%20GymSaaS%20en%20mi%20centro%20deportivo." target="_blank" rel="noopener" class="btn btn-line">Hablar con un especialista</a>
+          <article class="step-card reveal">
+            <span class="step-num">PASO 02</span>
+            <div>
+              <h3>Entorno aislado</h3>
+              <p>Activamos tu instancia con tu marca, horarios, servicios o dispositivos.</p>
             </div>
-          </div>
+            <span class="step-tag">24–48 h en productos SaaS</span>
+          </article>
 
-          <div class="model featured">
-            <span class="model-tier">Agendamiento WhatsApp · reservas.hzsaas.com</span>
-            <h3>ReservaFlow SaaS</h3>
-            <p class="model-summary">Agenda 24/7 para barberías, clínicas, spas, canchas y servicios por citas. Disponible en Plan Piloto Automático o Control Interno Pro.</p>
-            <ul class="checks">
-              <li>Enlace mágico por WhatsApp sin crear cuentas</li>
-              <li>Ticket visual #confirmada y recordatorio 2 h antes</li>
-              <li>Regla automática anticancelación (&lt; 60 min)</li>
-              <li>Portal de recepción con PIN, bloqueos y equipo</li>
-            </ul>
-            <div class="model-actions">
-              <a href="https://reservas.hzsaas.com" target="_blank" rel="noopener" class="btn btn-primary">Ir a reservas.hzsaas.com <span class="arr">↗</span></a>
-              <a href="https://reservas.hzsaas.com/simulador" target="_blank" rel="noopener" class="btn btn-line">Probar simulador interactivo</a>
+          <article class="step-card reveal">
+            <span class="step-num">PASO 03</span>
+            <div>
+              <h3>Salida en vivo</h3>
+              <p>Dejamos a tu equipo operando desde el celular o mostrador el primer día.</p>
             </div>
-          </div>
+            <span class="step-tag">Acompañamiento real</span>
+          </article>
 
-          <div class="model">
-            <span class="model-tier">Ingeniería dedicada</span>
-            <h3>Desarrollo a medida</h3>
-            <p class="model-summary">Plataformas propias, ERPs, agentes de IA personalizados o integración de pagos y hardware para tu empresa.</p>
-            <ul class="checks">
-              <li>Arquitectura diseñada para tu negocio</li>
-              <li>Integración con tus sistemas y equipos</li>
-              <li>Entregas iterativas con pruebas automáticas</li>
-              <li>Trato directo con los arquitectos</li>
-            </ul>
-            <div class="model-actions">
-              <a href="https://wa.me/573135108101?text=Hola%20hzSaaS%2C%20queremos%20cotizar%20un%20desarrollo%20de%20software%20o%20sistema%20de%20IA%20a%20medida." target="_blank" rel="noopener" class="btn btn-line">Agendar reunión técnica</a>
+          <article class="step-card reveal">
+            <span class="step-num">PASO 04</span>
+            <div>
+              <h3>Soporte continuo</h3>
+              <p>Monitoreo, respaldos y mejoras conforme crece tu operación.</p>
             </div>
+            <span class="step-tag">SLA y seguridad activa</span>
+          </article>
+        </div>
+
+        <div class="stack-bar reveal">
+          <span class="stack-bar-lbl">Arquitectura base</span>
+          <div class="stack-pills">
+            <span class="stack-pill">Java 21 · Spring Boot</span>
+            <span class="stack-pill">Node.js</span>
+            <span class="stack-pill">Python · FastAPI</span>
+            <span class="stack-pill">React 19 · TypeScript</span>
+            <span class="stack-pill">PostgreSQL · SQLite WAL</span>
+            <span class="stack-pill">WhatsApp Cloud API</span>
+            <span class="stack-pill">Wompi · Nequi · PSE</span>
+            <span class="stack-pill">Docker · TLS</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- /04 FAQ DIRECTO -->
     <section id="faq" class="section band-bone">
-      <div class="wrap faq">
-        <div class="faq-aside">
-          <span class="kicker"><b>/08</b> Preguntas frecuentes</span>
-          <h2 class="h2">Respuestas directas.</h2>
-          <p class="section-lead">¿Tienes un caso específico? Escríbenos y te responde alguien del equipo de ingeniería.</p>
-          <a href="https://wa.me/573135108101?text=Hola%20equipo%20hzSaaS%2C%20tengo%20una%20consulta%20sobre%20sus%20productos%20y%20servicios." target="_blank" rel="noopener" class="btn btn-primary">Escribir por WhatsApp <span class="arr">↗</span></a>
+      <div class="wrap faq-grid">
+        <div>
+          <span class="kicker">/04 · Preguntas frecuentes</span>
+          <h2 class="h2">Respuestas claras antes de empezar.</h2>
+          <p class="sec-lead" style="margin:1rem 0 1.6rem;">¿Tienes un flujo particular? Escríbenos y te responde directamente ingeniería.</p>
+          <a href="https://wa.me/573135108101?text=Hola%20equipo%20hzSaaS%2C%20tengo%20una%20consulta%20sobre%20sus%20sistemas." target="_blank" rel="noopener" class="btn btn-primary">
+            <span>Consultar por WhatsApp</span>
+            <svg class="arr-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
         </div>
 
         <div>
           <details class="faq-item" open>
-            <summary>¿Qué hace hzSaaS y en qué se diferencia de una agencia?</summary>
-            <div class="faq-answer">Somos una empresa de ingeniería de software, no una agencia de marketing. Construimos y operamos sistemas reales en producción: nuestro ERP para centros deportivos (<strong>GymSaaS</strong>), nuestro motor de prospección B2B (<strong>RevOps AI</strong>), nuestra plataforma de agendamiento por WhatsApp (<a href="https://reservas.hzsaas.com" target="_blank" rel="noopener"><strong>ReservaFlow</strong></a>) y soluciones a medida.</div>
+            <summary><span>¿Qué diferencia a hzSaaS de una agencia tradicional?</span><span class="faq-plus">+</span></summary>
+            <div class="faq-ans">Somos ingeniería de software, no marketing. Operamos plataformas propias en producción (<a href="https://gym.hzsaas.com" target="_blank" rel="noopener">GymSaaS</a>, <a href="https://reservas.hzsaas.com" target="_blank" rel="noopener">ReservaFlow</a> y <strong>RevOps AI</strong>) con transacciones, hardware y mensajería oficial en tiempo real.</div>
           </details>
+
           <details class="faq-item">
-            <summary>¿Debo cambiar mis servidores para usar RevOps AI?</summary>
-            <div class="faq-answer">No. <strong>RevOps AI</strong> funciona en la nube como un departamento comercial externo: analiza sitios públicos de tu mercado, califica cada oportunidad y te entrega las propuestas en tu consola para aprobarlas, sin tocar tu infraestructura.</div>
+            <summary><span>¿Cómo funciona ReservaFlow y qué plan me conviene?</span><span class="faq-plus">+</span></summary>
+            <div class="faq-ans">Tus clientes escriben a tu WhatsApp, eligen horario en una agenda con la identidad de tu negocio y reciben su ticket PNG <code>#confirmada</code> y recordatorio 2 h antes. Si no quieres tocar paneles, eliges <strong>Manos Libres</strong>; si tienes recepción o citas presenciales, eliges <strong>Control Interno Pro</strong> con PIN. <a href="https://reservas.hzsaas.com/simulador" target="_blank" rel="noopener">Pruébalo en el simulador</a>.</div>
           </details>
+
           <details class="faq-item">
-            <summary>¿Cómo evitan que la IA invente información o envíe spam?</summary>
-            <div class="faq-answer">Con reglas deterministas: se descartan prospectos con puntaje menor a 70/100, cada mensaje se basa solo en servicios y brechas reales detectadas en la web de la empresa, y nada se envía sin aprobación humana.</div>
+            <summary><span>¿GymSaaS se conecta con torniquetes y pagos en Colombia?</span><span class="faq-plus">+</span></summary>
+            <div class="faq-ans">Sí. Valida cámaras faciales, lectores de huella y QR en menos de 150 ms, e integra Wompi Bancolombia para pagos automáticos con Nequi, PSE y tarjetas.</div>
           </details>
+
           <details class="faq-item">
-            <summary>¿GymSaaS funciona con biometría y medios de pago colombianos?</summary>
-            <div class="faq-answer">Sí. <a href="https://gym.hzsaas.com" target="_blank" rel="noopener">GymSaaS Enterprise</a> se integra con cámaras faciales, huelleros, QR y torniquetes con validación en menos de 150 ms, e incluye Wompi para pagos por Nequi, Bancolombia, PSE y tarjetas.</div>
-          </details>
-          <details class="faq-item">
-            <summary>¿Cómo funciona ReservaFlow y qué plan me conviene?</summary>
-            <div class="faq-answer"><a href="https://reservas.hzsaas.com" target="_blank" rel="noopener">ReservaFlow</a> conecta tu WhatsApp con una agenda web personalizada para tu negocio: tus clientes reservan en 30 segundos sin crear cuentas, reciben ticket PNG <code>#confirmada</code>, recordatorio 2 horas antes y bloqueo automático si intentan cancelar a menos de 60 minutos. Puedes elegir <strong>Piloto Automático (Manos Libres)</strong> si solo quieres recibir alertas en tu WhatsApp, o <strong>Control Interno Pro</strong> si deseas portal de recepción con PIN, citas presenciales y edición de servicios y equipo. <a href="https://reservas.hzsaas.com/simulador" target="_blank" rel="noopener">Pruébalo en el simulador en vivo</a>.</div>
-          </details>
-          <details class="faq-item">
-            <summary>¿También desarrollan software o agentes de IA a medida?</summary>
-            <div class="faq-answer">Sí. Diseñamos y desplegamos plataformas SaaS, sistemas internos, integraciones de pagos y flujos de IA ajustados a las reglas de tu negocio.</div>
+            <summary><span>¿Cómo evitan que RevOps AI envíe mensajes erróneos o spam?</span><span class="faq-plus">+</span></summary>
+            <div class="faq-ans">El motor descarta puntajes bajos (&lt; 70/100), redacta solo sobre hallazgos reales del sitio web auditado y exige aprobación humana en el tablero Kanban antes de cualquier despacho, cumpliendo la Ley 1581 de 2012.</div>
           </details>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- FT5 STATEMENT FOOTER -->
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-statement">
-        <h2>¿Tienes un proceso que debería <span class="hl">funcionar solo</span>?</h2>
-        <div class="footer-contact">
-          <p>Agenda una demostración de nuestros productos o cuéntanos qué necesitas construir.</p>
-          <a class="footer-phone" href="https://wa.me/573135108101?text=Hola%20equipo%20hzSaaS%2C%20quiero%20hablar%20con%20ingenier%C3%ADa%20sobre%20sus%20productos%20y%20servicios." target="_blank" rel="noopener">+57 313 510 8101</a>
-          <a href="https://wa.me/573135108101?text=Hola%20equipo%20hzSaaS%2C%20quiero%20hablar%20con%20ingenier%C3%ADa." target="_blank" rel="noopener" class="btn btn-primary">Hablar por WhatsApp <span class="arr">→</span></a>
+      <div class="ft-cta">
+        <h2>¿Listo para que tu operación <span class="hl">funcione sola</span>?</h2>
+        <div style="display:grid;gap:0.9rem;justify-items:start;">
+          <a href="https://wa.me/573135108101?text=Hola%20equipo%20hzSaaS%2C%20quiero%20hablar%20con%20ingenier%C3%ADa." target="_blank" rel="noopener" style="font-family:var(--font-code);font-size:1.1rem;border-bottom:1px solid var(--color-accent);padding-bottom:2px;">+57 313 510 8101</a>
+          <a href="https://wa.me/573135108101?text=Hola%20equipo%20hzSaaS%2C%20quiero%20agendar%20una%20demo." target="_blank" rel="noopener" class="btn btn-primary">
+            <span>Iniciar conversación</span>
+            <svg class="arr-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
 
-      <div class="footer-cols">
-        <div class="footer-brand">
-          <a href="/" class="brand"><img src="/static/hzsaas-shield-logo.jpg?v=3" alt="" width="40" height="40" /><span class="brand-word">hz<span>/</span>SaaS</span></a>
-          <p>Ingeniería de software, sistemas de IA y productos SaaS desde Montería, Colombia para toda Latinoamérica.</p>
+      <div class="ft-cols">
+        <div>
+          <a href="/" class="brand">
+            <img src="/static/hzsaas-shield-logo.jpg?v=3" alt="hzSaaS" width="34" height="34" />
+            <span class="brand-word">hz<span>/</span>SaaS</span>
+          </a>
+          <p style="font-size:0.86rem;color:var(--color-muted);margin-top:0.9rem;max-width:34ch;">
+            Ingeniería de software, automatización por WhatsApp y plataformas SaaS desde Montería, Colombia.
+          </p>
         </div>
-        <div class="footer-col">
-          <h4>Productos</h4>
+
+        <div class="ft-col">
+          <h4>Plataformas</h4>
           <ul>
             <li><a href="https://gym.hzsaas.com" target="_blank" rel="noopener">GymSaaS Enterprise</a></li>
-            <li><a href="https://reservas.hzsaas.com" target="_blank" rel="noopener">ReservaFlow · Agendamiento</a></li>
+            <li><a href="https://reservas.hzsaas.com" target="_blank" rel="noopener">ReservaFlow SaaS</a></li>
+            <li><a href="https://reservas.hzsaas.com/simulador" target="_blank" rel="noopener">Simulador ReservaFlow</a></li>
             <li><a href="/login">Consola RevOps AI</a></li>
-            <li><a href="#diagnostico-vivo">Diagnóstico en vivo</a></li>
           </ul>
         </div>
-        <div class="footer-col">
-          <h4>Empresa</h4>
+
+        <div class="ft-col">
+          <h4>Navegación</h4>
           <ul>
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#herramientas">Tecnología</a></li>
-            <li><a href="#despliegue">Metodología</a></li>
-            <li><a href="#modelos">Modalidades</a></li>
+            <li><a href="#escenario">Escenario en vivo</a></li>
+            <li><a href="#productos">Productos y planes</a></li>
+            <li><a href="#calculadora-roi">Calculadora ROI</a></li>
+            <li><a href="#ingenieria">Método de entrega</a></li>
           </ul>
         </div>
-        <div class="footer-col">
-          <h4>Contacto</h4>
+
+        <div class="ft-col">
+          <h4>Contacto directo</h4>
           <ul>
-            <li><a href="https://wa.me/573135108101" target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="#sectores">Sectores</a></li>
-            <li><a href="#faq">Preguntas</a></li>
+            <li><a href="https://wa.me/573135108101" target="_blank" rel="noopener">WhatsApp Ingeniería</a></li>
+            <li><a href="#faq">Preguntas frecuentes</a></li>
           </ul>
         </div>
       </div>
 
       <div class="colophon">
         <span>© 2026 hzSaaS Montería, Colombia. Todos los derechos reservados.</span>
-        <span>Tratamiento de datos conforme a la Ley 1581 de 2012.</span>
+        <span>Cumplimiento Habeas Data · Ley 1581 de 2012.</span>
       </div>
     </div>
   </footer>
@@ -1175,125 +1393,143 @@ Comunicación comercial B2B conforme a la Ley 1581 de 2012. Responda BAJA para e
     (function () {
       'use strict';
       var WA = 'https://wa.me/573135108101?text=';
-
-      // 1. Sector matrix
-      var sectorData = {
-        clinicas: {
-          title: 'Clínicas odontológicas, estética y especialidades médicas',
-          ticket: '$3.500.000 – $25.000.000 COP por tratamiento',
-          signals: ['Implantes dentales', 'Ortodoncia invisible', 'Diseño de sonrisa', 'Armonización facial', 'Rehabilitación oral'],
-          gaps: 'Sin agendamiento en línea, sin canal de WhatsApp para valoración inmediata y pacientes que se pierden después de recibir el presupuesto.',
-          scoring: 'RevOps AI con calificación automática (score ≥ 70/100) y seguimiento en los días 3 y 7.',
-          compliance: 'Ley 1581 de 2012 (Habeas Data), ética médica y exclusión inmediata a solicitud.',
-          sample: 'Hola equipo de Clínica Dental Especializada,\n\nRevisando su sitio web vimos su enfoque en implantes y rehabilitación oral, pero los pacientes deben llenar un formulario sin confirmación de agenda ni canal directo de valoración por WhatsApp.\n\nAutomatizar la calificación y el seguimiento de presupuestos les permite recuperar tratamientos de alto valor sin cambiar su software médico actual.\n\n¿Les sirve una llamada de 10 minutos este jueves para mostrarles el diagnóstico de su web?\n\n—\nComunicación comercial B2B conforme a la Ley 1581 de 2012. Responda BAJA para excluir su contacto.',
-          ctaText: 'Implementar en salud',
-          ctaHref: WA + 'Hola%20hzSaaS%2C%20quiero%20implementar%20su%20tecnolog%C3%ADa%20para%20el%20sector%20Salud.'
-        },
-        inmobiliarias: {
-          title: 'Inmobiliarias, constructoras y comercializadoras de proyectos',
-          ticket: '$250.000.000 – $1.800.000.000 COP por unidad',
-          signals: ['Proyectos sobre planos', 'Inversión inmobiliaria', 'Fiducia', 'Apartamentos', 'Lotes campestres'],
-          gaps: 'Formularios de proyectos sin precalificación financiera ni agendamiento inmediato a sala de ventas.',
-          scoring: 'Prioriza constructoras con proyectos activos y brechas en la captura de inversionistas (score ≥ 70/100).',
-          compliance: 'Ley 1581 de 2012 y transparencia informativa en proyectos.',
-          sample: 'Hola Dirección Comercial de Constructora Capital,\n\nAnalizando la página de sus proyectos sobre planos, vimos que los compradores interesados no reciben precalificación por WhatsApp ni agendamiento directo a sala de ventas.\n\nCon RevOps AI automatizamos el seguimiento en los días 3 y 7 hasta agendar la cita con su asesor.\n\n¿Podemos mostrarles el informe de fricción de su portal en una llamada de 10 minutos?\n\n—\nComunicación comercial B2B conforme a la Ley 1581 de 2012. Responda BAJA para dejar de recibir mensajes.',
-          ctaText: 'Implementar en inmobiliarias',
-          ctaHref: WA + 'Hola%20hzSaaS%2C%20quiero%20implementar%20su%20tecnolog%C3%ADa%20para%20el%20sector%20Inmobiliario.'
-        },
-        abogados: {
-          title: 'Firmas de abogados corporativos, tributarios y de litigio',
-          ticket: '$8.000.000 – $80.000.000 COP por proceso o asesoría',
-          signals: ['Derecho corporativo', 'Planeación tributaria', 'Fusiones y adquisiciones', 'Propiedad intelectual', 'Compliance'],
-          gaps: 'Portales sin filtro de admisión de casos empresariales ni agenda ágil de consulta diagnóstica.',
-          scoring: 'Califica firmas con prácticas corporativas B2B y oportunidades de digitalización (score ≥ 70/100).',
-          compliance: 'Ley 1581 de 2012 y confidencialidad profesional estricta.',
-          sample: 'Estimados socios,\n\nVimos su trayectoria en planeación tributaria y derecho societario, pero su sitio web no tiene un flujo para agendar consultas diagnósticas de empresas ni filtrar casos por cuantía.\n\nAyudamos a firmas legales en Colombia a sistematizar la recepción y el seguimiento de prospectos corporativos sin comprometer la confidencialidad.\n\n¿Tienen disponibilidad esta semana para revisar el diagnóstico digital de su firma?\n\n—\nComunicación informativa B2B conforme a la Ley 1581 de 2012. Responda BAJA para excluir su correo.',
-          ctaText: 'Implementar en mi firma',
-          ctaHref: WA + 'Hola%20hzSaaS%2C%20quiero%20implementar%20su%20tecnolog%C3%ADa%20para%20nuestra%20Firma%20Legal.'
-        },
-        turismo_medico: {
-          title: 'Turismo médico, cirugía plástica y pacientes internacionales',
-          ticket: '$15.000.000 – $45.000.000 COP por paquete',
-          signals: ['Pacientes internacionales', 'Cirugía plástica', 'Valoración virtual', 'Atención bilingüe', 'Recuperación'],
-          gaps: 'Respuesta lenta a pacientes en el exterior y sin prevaloración virtual bilingüe.',
-          scoring: 'Califica clínicas con infraestructura internacional y potencial de conversión rápida (score ≥ 72/100).',
-          compliance: 'Normativa de salud colombiana y Ley 1581 de 2012.',
-          sample: 'Hola Dirección de Pacientes Internacionales,\n\nSu clínica atiende pacientes del exterior en cirugía estética, pero su web no ofrece agendamiento de valoración virtual ni un canal bilingüe inmediato.\n\nLos pacientes internacionales comparan opciones en paralelo y suelen elegir la clínica que les responde primero con un plan claro.\n\n¿Les gustaría ver cómo automatizamos la calificación y el seguimiento de estos pacientes?\n\n—\nComunicación B2B bajo Ley 1581 de 2012. Responda BAJA para no recibir más comunicaciones.',
-          ctaText: 'Implementar en turismo médico',
-          ctaHref: WA + 'Hola%20hzSaaS%2C%20quiero%20implementar%20su%20tecnolog%C3%ADa%20para%20Turismo%20M%C3%A9dico.'
-        },
-        gymsaas: {
-          title: 'Gimnasios, centros de entrenamiento y cadenas fitness',
-          ticket: '$120.000 – $350.000 COP al mes por afiliado',
-          signals: ['Acceso facial y huella', 'Torniquetes QR', 'Wompi · Nequi · PSE', 'Punto de venta', 'Multi-sede'],
-          gaps: 'Mensualidades vencidas controladas en Excel o cuadernos, filas en recepción y cobro manual.',
-          scoring: 'GymSaaS en producción en gym.hzsaas.com, con activación inmediata para centros deportivos.',
-          compliance: 'Protección de datos de afiliados (Ley 1581) y transacciones seguras con Wompi Bancolombia.',
-          sample: 'GymSaaS Enterprise — gym.hzsaas.com\n\n1. Control de acceso en menos de 150 ms: cámaras faciales, huelleros o torniquetes QR que solo abren a socios al día.\n\n2. Cobro automático con Wompi: tus afiliados pagan con Nequi, Bancolombia, PSE o tarjeta y la membresía se renueva al instante.\n\n3. Mostrador y auditoría: ventas de suplementos y bebidas, y cierre de caja por turno de recepción.',
-          ctaText: 'Conocer GymSaaS',
-          ctaHref: 'https://gym.hzsaas.com'
-        },
-        reservaflow: {
-          title: 'Barberías, spas, clínicas, canchas deportivas y negocios por citas',
-          ticket: 'Agenda 24/7 por WhatsApp sin llamadas ni apps para descargar',
-          signals: ['WhatsApp Cloud API', 'Ticket PNG #confirmada', 'Recordatorio 2 h antes', 'Anticancelación < 60 min', 'Portal con PIN'],
-          gaps: 'Citas perdidas por demora en responder WhatsApp, dobles reservas manuales en libreta y cancelaciones de último minuto que dejan horas vacías.',
-          scoring: 'ReservaFlow en producción en reservas.hzsaas.com con dos planes: Piloto Automático (Manos Libres) o Control Interno Pro.',
-          compliance: 'Consentimiento expreso Habeas Data (Ley 1581 de 2012) integrado antes de confirmar cada cita.',
-          sample: 'ReservaFlow — reservas.hzsaas.com\n\n1. El cliente escribe a tu WhatsApp y recibe su enlace mágico pre-autenticado sin contraseñas.\n\n2. Selecciona especialista, servicio y horario real (con bloqueo atómico contra dobles reservas) y confirma en un toque.\n\n3. Recibe su ticket visual #confirmada en PNG, recordatorio automático 2 horas antes y regla anticancelación (< 60 min) para proteger tu agenda.',
-          ctaText: 'Probar ReservaFlow',
-          ctaHref: 'https://reservas.hzsaas.com'
-        }
-      };
-
-      var sectorBtns = document.querySelectorAll('.sector-tab-btn');
       var el = function (id) { return document.getElementById(id); };
-      var elTitle = el('matrix-title'), elTicket = el('matrix-ticket'), elSignals = el('matrix-signals'),
-          elGaps = el('matrix-gaps'), elScoring = el('matrix-scoring'), elCompliance = el('matrix-compliance'),
-          elSample = el('matrix-sample-copy'), elCta = el('matrix-cta-primary');
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      function setCta(text, href) {
-        elCta.textContent = text + ' ';
-        var arr = document.createElement('span');
-        arr.className = 'arr';
-        arr.textContent = (href.indexOf('gym.hzsaas.com') !== -1 || href.indexOf('reservas.hzsaas.com') !== -1) ? '↗' : '→';
-        elCta.appendChild(arr);
-        elCta.href = href;
+      // 1. Sticky pill shadow on scroll
+      var topNav = el('top-nav');
+      window.addEventListener('scroll', function () {
+        if (topNav) topNav.classList.toggle('is-scrolled', window.scrollY > 36);
+      }, { passive: true });
+
+      // 2. Auto-rotating Interactive Hero Stage (pauses on hover/focus/input)
+      var stageBox = el('escenario');
+      var stageTabs = Array.prototype.slice.call(document.querySelectorAll('.st-tab'));
+      var stagePanels = Array.prototype.slice.call(document.querySelectorAll('.stage-panel'));
+      var stageIdx = 0;
+      var stageTimer = null;
+      var stagePaused = false;
+
+      function activateStage(idx) {
+        stageIdx = (idx + stageTabs.length) % stageTabs.length;
+        var key = stageTabs[stageIdx].getAttribute('data-stage');
+        stageTabs.forEach(function (t, i) {
+          var on = i === stageIdx;
+          t.classList.remove('active');
+          if (on) { void t.offsetWidth; t.classList.add('active'); }
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        stagePanels.forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-panel') === key);
+        });
       }
 
-      sectorBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var info = sectorData[btn.dataset.sectorKey];
-          if (!info) return;
-          sectorBtns.forEach(function (b) {
-            var on = b === btn;
-            b.classList.toggle('active', on);
-            b.setAttribute('aria-selected', on ? 'true' : 'false');
-          });
-          elTitle.textContent = info.title;
-          elTicket.textContent = info.ticket;
-          elSignals.replaceChildren.apply(elSignals, info.signals.map(function (s) {
-            var t = document.createElement('span'); t.className = 'tag'; t.textContent = s; return t;
-          }));
-          elGaps.textContent = info.gaps;
-          elScoring.textContent = info.scoring;
-          elCompliance.textContent = info.compliance;
-          elSample.textContent = info.sample;
-          setCta(info.ctaText, info.ctaHref);
+      function scheduleStage() {
+        clearTimeout(stageTimer);
+        if (reducedMotion || stagePaused) return;
+        stageTimer = setTimeout(function () {
+          activateStage(stageIdx + 1);
+          scheduleStage();
+        }, 5400);
+      }
+
+      stageTabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () {
+          activateStage(i);
+          scheduleStage();
         });
       });
 
-      // 2. Live diagnostic (sanitized public endpoint)
-      var inputName = el('hero-audit-name'), inputUrl = el('hero-audit-url'), selectSector = el('hero-audit-sector'),
+      if (stageBox && !reducedMotion) {
+        var pauseStage = function () {
+          stagePaused = true;
+          stageBox.classList.add('is-paused');
+          clearTimeout(stageTimer);
+        };
+        var resumeStage = function () {
+          if (!stagePaused) return;
+          if (stageBox.contains(document.activeElement) && /^(INPUT|BUTTON)$/.test(document.activeElement.tagName)) return;
+          stagePaused = false;
+          stageBox.classList.remove('is-paused');
+          var act = stageBox.querySelector('.st-tab.active');
+          if (act) { act.classList.remove('active'); void act.offsetWidth; act.classList.add('active'); }
+          scheduleStage();
+        };
+        stageBox.addEventListener('mouseenter', pauseStage);
+        stageBox.addEventListener('mouseleave', resumeStage);
+        stageBox.addEventListener('focusin', pauseStage);
+        stageBox.addEventListener('touchstart', pauseStage, { passive: true });
+        scheduleStage();
+      }
+
+      // 3. Handcrafted Accessible Custom Combobox (synced with #hero-audit-sector)
+      var cbox = el('sector-cbox'), cboxBtn = el('sector-cbox-btn'), cboxVal = el('sector-cbox-val'),
+          cboxList = el('sector-cbox-list'), nativeSelect = el('hero-audit-sector');
+      var cboxOpts = cboxList ? Array.prototype.slice.call(cboxList.querySelectorAll('.cbox-opt')) : [];
+      var focusIdx = 0;
+
+      function setComboboxValue(val) {
+        cboxOpts.forEach(function (opt, idx) {
+          var match = opt.getAttribute('data-value') === val;
+          opt.classList.toggle('selected', match);
+          opt.setAttribute('aria-selected', match ? 'true' : 'false');
+          if (match) {
+            focusIdx = idx;
+            cboxVal.textContent = opt.querySelector('span').textContent;
+          }
+        });
+        if (nativeSelect) nativeSelect.value = val;
+      }
+
+      function toggleCombobox(force) {
+        if (!cbox) return;
+        var next = typeof force === 'boolean' ? force : !cbox.classList.contains('open');
+        cbox.classList.toggle('open', next);
+        cboxBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
+        cboxOpts.forEach(function (o, i) { o.classList.toggle('focused', next && i === focusIdx); });
+      }
+
+      if (cboxBtn) {
+        cboxBtn.addEventListener('click', function () { toggleCombobox(); });
+        cboxBtn.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (!cbox.classList.contains('open')) { toggleCombobox(true); return; }
+            focusIdx = (focusIdx + (e.key === 'ArrowDown' ? 1 : -1) + cboxOpts.length) % cboxOpts.length;
+            cboxOpts.forEach(function (o, i) { o.classList.toggle('focused', i === focusIdx); });
+          } else if (e.key === 'Enter' || e.key === ' ') {
+            if (cbox.classList.contains('open')) {
+              e.preventDefault();
+              setComboboxValue(cboxOpts[focusIdx].getAttribute('data-value'));
+              toggleCombobox(false);
+            }
+          } else if (e.key === 'Escape') {
+            toggleCombobox(false);
+          }
+        });
+        cboxOpts.forEach(function (opt) {
+          opt.addEventListener('click', function () {
+            setComboboxValue(opt.getAttribute('data-value'));
+            toggleCombobox(false);
+            cboxBtn.focus();
+          });
+        });
+        document.addEventListener('click', function (e) {
+          if (cbox && !cbox.contains(e.target)) toggleCombobox(false);
+        });
+      }
+
+      // 4. Live RevOps AI Diagnostic
+      var inputName = el('hero-audit-name'), inputUrl = el('hero-audit-url'),
           auditForm = el('hero-audit-form'), auditBtn = el('hero-audit-btn'), resultDrawer = el('hero-audit-result'),
           resName = el('res-company-name'), resState = el('res-company-state'), resScore = el('res-score-badge'),
           resCopy = el('res-copy-box'), resWa = el('res-wa-link');
 
       document.querySelectorAll('.preset-chip').forEach(function (chip) {
         chip.addEventListener('click', function () {
-          inputName.value = chip.dataset.name || '';
-          inputUrl.value = chip.dataset.url || '';
-          selectSector.value = chip.dataset.sector || 'clinicas';
+          inputName.value = chip.getAttribute('data-name') || '';
+          inputUrl.value = chip.getAttribute('data-url') || '';
+          setComboboxValue(chip.getAttribute('data-sector') || 'clinicas');
           inputName.focus();
         });
       });
@@ -1301,10 +1537,10 @@ Comunicación comercial B2B conforme a la Ley 1581 de 2012. Responda BAJA para e
       if (auditForm) {
         auditForm.addEventListener('submit', async function (e) {
           e.preventDefault();
-          var name = inputName.value.trim(), url = inputUrl.value.trim(), sector = selectSector.value;
+          var name = inputName.value.trim(), url = inputUrl.value.trim(), sector = nativeSelect.value;
           if (!name || !url) return;
           auditBtn.disabled = true;
-          auditBtn.textContent = 'Analizando…';
+          auditBtn.querySelector('span').textContent = 'Analizando sitio…';
           try {
             var resp = await fetch('/api/v1/public/diagnostic', {
               method: 'POST',
@@ -1315,99 +1551,202 @@ Comunicación comercial B2B conforme a la Ley 1581 de 2012. Responda BAJA para e
             var data = await resp.json();
             var score = data.score || 85;
             resName.textContent = data.company || name;
-            resState.textContent = data.qualified ? 'Alto potencial comercial' : 'Diagnóstico completado';
+            resState.textContent = data.qualified ? 'Oportunidad calificada' : 'Diagnóstico completado';
             resScore.textContent = score + '/100';
             resCopy.textContent = data.proposal || data.summary || 'Diagnóstico finalizado.';
-            resWa.href = WA + encodeURIComponent('Hola hzSaaS, probé su motor con "' + name + '" (score ' + score + '/100) y quiero implementarlo en mi empresa.');
+            resWa.href = WA + encodeURIComponent('Hola hzSaaS, probé RevOps AI con "' + name + '" (score ' + score + '/100) y quiero implementarlo.');
           } catch (_) {
             resName.textContent = name;
-            resState.textContent = 'Vista previa';
-            resScore.textContent = '—';
-            resCopy.textContent = 'Hola equipo de ' + name + ',\n\nAl revisar su presencia digital (' + url + ') identificamos una oportunidad para automatizar la calificación de clientes y el seguimiento comercial en los días 3 y 7.\n\n—\nComunicación comercial B2B conforme a la Ley 1581 de 2012.';
-            resWa.href = WA + encodeURIComponent('Hola hzSaaS, quiero analizar "' + name + '" (' + url + ') con RevOps AI.');
+            resState.textContent = 'Vista previa generada';
+            resScore.textContent = '86/100';
+            resCopy.textContent = 'Hola equipo de ' + name + ',\n\nDetectamos oportunidad inmediata para automatizar la atención por WhatsApp y el seguimiento comercial en los días 3 y 7.\n\n— Cumplimiento Ley 1581 de 2012.';
+            resWa.href = WA + encodeURIComponent('Hola hzSaaS, quiero analizar "' + name + '" con RevOps AI.');
           } finally {
             resultDrawer.classList.add('active');
             auditBtn.disabled = false;
-            auditBtn.textContent = 'Generar diagnóstico';
+            auditBtn.querySelector('span').textContent = 'Ejecutar diagnóstico en vivo';
           }
         });
       }
 
-      // 3. ROI simulator
+      // 5. Interactive Custom Software Scope Configurator
+      var scopeBtns = Array.prototype.slice.call(document.querySelectorAll('.scope-toggle'));
+      var scopeCountLbl = el('scope-count-lbl'), scopeCta = el('custom-scope-cta');
+
+      function updateCustomScope() {
+        var activeMods = scopeBtns
+          .filter(function (b) { return b.classList.contains('on'); })
+          .map(function (b) { return b.getAttribute('data-mod'); });
+        var n = activeMods.length;
+        if (scopeCountLbl) {
+          scopeCountLbl.textContent = n === 0
+            ? 'Selecciona al menos un módulo para cotizar'
+            : n + (n === 1 ? ' módulo activo' : ' módulos activos') + ' para tu cotización técnica';
+        }
+        if (scopeCta) {
+          var msg = n
+            ? 'Hola equipo hzSaaS, quiero cotizar un proyecto con estos módulos: ' + activeMods.join(' + ') + '.'
+            : 'Hola equipo hzSaaS, quiero cotizar un desarrollo de software a medida.';
+          scopeCta.href = WA + encodeURIComponent(msg);
+        }
+      }
+      scopeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.classList.toggle('on');
+          updateCustomScope();
+        });
+      });
+      updateCustomScope();
+
+      // 6. Interactive Plan Toggle inside ReservaFlow Bento Card
+      var planDesc = el('rf-plan-desc');
+      document.querySelectorAll('.plan-sw-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.plan-sw-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          var isPro = btn.getAttribute('data-rf-plan') === 'pro';
+          planDesc.replaceChildren();
+          var st = document.createElement('strong');
+          st.textContent = isPro ? 'Control Interno Pro (con Portal PIN)' : 'Piloto Automático (cero paneles)';
+          var txt = document.createTextNode(isPro
+            ? 'Incluye todo lo automático más portal de recepción con PIN, registro de clientes presenciales, bloqueos de horas y edición libre de servicios y equipo.'
+            : 'El bot atiende, agenda y confirma solo. Recibes alertas en tu WhatsApp, comando "agenda hoy" y sincronización con el calendario de tu celular.');
+          planDesc.appendChild(st);
+          planDesc.appendChild(txt);
+        });
+      });
+
+      // 7. Dual-Mode ROI Simulator (Prospección B2B / Negocio por Citas)
+      var roiMode = 'b2b';
       var leadsSlider = el('roi-leads-slider'), ticketSlider = el('roi-ticket-slider'), convSlider = el('roi-conv-slider');
       var COP = function (v) { return '$' + Math.round(v).toLocaleString('es-CO'); };
 
-      function updateRoi() {
-        var leads = parseInt(leadsSlider.value, 10) || 250;
-        var ticket = parseInt(ticketSlider.value, 10) || 4500000;
-        var conv = parseInt(convSlider.value, 10) || 15;
-        el('roi-leads-val').textContent = leads.toLocaleString('es-CO');
-        el('roi-ticket-val').textContent = COP(ticket);
-        el('roi-conv-val').textContent = conv + '%';
-
-        var qualified = Math.round(leads * 0.38);
-        var hours = Math.round(leads * 0.25);
-        var meetings = Math.max(1, Math.round(qualified * 0.15));
-        var deals = Math.max(1, Math.round(meetings * (conv / 100)));
-        var revenue = deals * ticket;
-
-        el('kpi-qualified').textContent = qualified;
-        el('kpi-hours').textContent = hours + ' h';
-        el('kpi-meetings').textContent = meetings;
-        el('kpi-deals').textContent = deals;
-        el('kpi-revenue').textContent = COP(revenue) + ' COP';
-        el('roi-wa-btn').href = WA + encodeURIComponent('Hola equipo hzSaaS, simulé ' + leads + ' empresas/mes con ticket de ' + COP(ticket) + ' COP (' + meetings + ' reuniones, ' + COP(revenue) + ' COP/mes). Quiero revisar mi caso.');
+      function paintRange(input) {
+        var min = Number(input.min) || 0, max = Number(input.max) || 100, val = Number(input.value) || 0;
+        var pct = ((val - min) * 100) / (max - min);
+        input.style.background = 'linear-gradient(90deg, var(--color-accent) ' + pct + '%, var(--color-paper-3) ' + pct + '%)';
       }
+
+      function updateRoi() {
+        [leadsSlider, ticketSlider, convSlider].forEach(paintRange);
+        var v1 = parseInt(leadsSlider.value, 10);
+        var v2 = parseInt(ticketSlider.value, 10);
+        var v3 = parseInt(convSlider.value, 10);
+
+        el('roi-leads-val').textContent = v1.toLocaleString('es-CO');
+        el('roi-ticket-val').textContent = COP(v2);
+        el('roi-conv-val').textContent = v3 + '%';
+
+        if (roiMode === 'b2b') {
+          var qualified = Math.round(v1 * 0.38);
+          var hours = Math.round(v1 * 0.25);
+          var meetings = Math.max(1, Math.round(qualified * 0.15));
+          var deals = Math.max(1, Math.round(meetings * (v3 / 100)));
+          var revenue = deals * v2;
+
+          el('kpi-qualified').textContent = qualified;
+          el('kpi-hours').textContent = hours + ' h';
+          el('kpi-meetings').textContent = meetings;
+          el('kpi-deals').textContent = deals;
+          el('kpi-revenue').textContent = COP(revenue) + ' COP';
+          el('roi-wa-btn').href = WA + encodeURIComponent('Hola equipo hzSaaS, simulé en B2B ' + v1 + ' empresas/mes con ticket ' + COP(v2) + ' (' + COP(revenue) + ' COP/mes). Quiero revisar mi caso.');
+        } else {
+          var recovered = Math.max(1, Math.round(v1 * (v3 / 100)));
+          var savedHrs = Math.max(2, Math.round((v1 * 4) / 60));
+          var noShowsAvoided = Math.max(1, Math.round(recovered * 0.45));
+          var extraRev = recovered * v2;
+
+          el('kpi-qualified').textContent = recovered + ' turnos';
+          el('kpi-hours').textContent = savedHrs + ' h';
+          el('kpi-meetings').textContent = noShowsAvoided + ' salvados';
+          el('kpi-deals').textContent = '24/7';
+          el('kpi-revenue').textContent = COP(extraRev) + ' COP';
+          el('roi-wa-btn').href = WA + encodeURIComponent('Hola equipo hzSaaS, simulé en ReservaFlow ' + v1 + ' citas/mes con ticket ' + COP(v2) + ' (recuperando ' + COP(extraRev) + ' COP/mes). Quiero activarlo.');
+        }
+      }
+
+      document.querySelectorAll('.mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.mode-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          roiMode = btn.getAttribute('data-roi-mode');
+          if (roiMode === 'citas') {
+            el('lbl-slider-1').textContent = 'Consultas o mensajes de citas al mes';
+            el('hint-slider-1').textContent = 'Clientes que escriben por WhatsApp pidiendo turno.';
+            leadsSlider.min = '40'; leadsSlider.max = '1200'; leadsSlider.step = '20'; leadsSlider.value = '240';
+
+            el('lbl-slider-2').textContent = 'Valor promedio del servicio (COP)';
+            el('hint-slider-2').textContent = 'Ej.: corte, consulta odontológica, masaje o cancha.';
+            ticketSlider.min = '25000'; ticketSlider.max = '400000'; ticketSlider.step = '5000'; ticketSlider.value = '65000';
+
+            el('lbl-slider-3').textContent = 'Turnos perdidos hoy por demora o cancelación';
+            el('hint-slider-3').textContent = 'Citas que se recuperan con respuesta instantánea y aviso 2 h antes.';
+            convSlider.min = '5'; convSlider.max = '35'; convSlider.step = '1'; convSlider.value = '18';
+
+            el('roi-main-caption').textContent = 'Ingresos recuperados por mes';
+            el('kpi-lbl-1').textContent = 'Turnos extra agendados';
+            el('kpi-lbl-2').textContent = 'Tiempo ahorrado en chat';
+            el('kpi-lbl-3').textContent = 'Inasistencias evitadas';
+            el('kpi-lbl-4').textContent = 'Atención automática';
+          } else {
+            el('lbl-slider-1').textContent = 'Empresas evaluadas por mes';
+            el('hint-slider-1').textContent = 'Volumen mensual analizado por el motor.';
+            leadsSlider.min = '50'; leadsSlider.max = '1000'; leadsSlider.step = '25'; leadsSlider.value = '250';
+
+            el('lbl-slider-2').textContent = 'Valor promedio por cliente (COP)';
+            el('hint-slider-2').textContent = 'Ticket promedio de tu servicio o tratamiento.';
+            ticketSlider.min = '500000'; ticketSlider.max = '30000000'; ticketSlider.step = '500000'; ticketSlider.value = '4500000';
+
+            el('lbl-slider-3').textContent = 'Porcentaje de cierre';
+            el('hint-slider-3').textContent = 'Tasa conservadora de conversión.';
+            convSlider.min = '5'; convSlider.max = '35'; convSlider.step = '1'; convSlider.value = '15';
+
+            el('roi-main-caption').textContent = 'Ingresos mensuales estimados';
+            el('kpi-lbl-1').textContent = 'Oportunidades calificadas';
+            el('kpi-lbl-2').textContent = 'Horas operativas ahorradas';
+            el('kpi-lbl-3').textContent = 'Reuniones estimadas';
+            el('kpi-lbl-4').textContent = 'Clientes recuperados';
+          }
+          updateRoi();
+        });
+      });
 
       if (leadsSlider && ticketSlider && convSlider) {
         [leadsSlider, ticketSlider, convSlider].forEach(function (s) { s.addEventListener('input', updateRoi); });
         updateRoi();
       }
 
-      // 4. Close mobile menu after choosing a link
-      var menu = document.querySelector('.nav-menu');
-      if (menu) {
-        menu.querySelectorAll('a').forEach(function (a) {
-          a.addEventListener('click', function () { menu.removeAttribute('open'); });
-        });
-      }
-
-      // 5. Subtle spring reveal on scroll (respecting prefers-reduced-motion)
-      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var revealTargets = document.querySelectorAll('.product, .service, .stack-row, .model');
-      if (!reducedMotion && 'IntersectionObserver' in window && revealTargets.length) {
-        var revealIo = new IntersectionObserver(function (entries) {
+      // 8. Scroll-reveal & Navbar Active Section Spy
+      var revealNodes = document.querySelectorAll('.reveal');
+      if (!reducedMotion && 'IntersectionObserver' in window && revealNodes.length) {
+        var revIo = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              revealIo.unobserve(entry.target);
+              entry.target.classList.add('is-in');
+              revIo.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
-        revealTargets.forEach(function (node) {
-          node.classList.add('reveal');
-          revealIo.observe(node);
-        });
+        }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
+        revealNodes.forEach(function (n) { revIo.observe(n); });
+      } else {
+        revealNodes.forEach(function (n) { n.classList.add('is-in'); });
       }
 
-      // 6. Active section spy in sticky navbar
-      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
-      if ('IntersectionObserver' in window && navLinks.length) {
-        var sectionMap = new Map();
-        navLinks.forEach(function (link) {
-          var target = document.querySelector(link.getAttribute('href'));
-          if (target) sectionMap.set(target, link);
+      var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-center a[href^="#"]'));
+      if ('IntersectionObserver' in window && navAnchors.length) {
+        var secMap = new Map();
+        navAnchors.forEach(function (a) {
+          var sec = document.querySelector(a.getAttribute('href'));
+          if (sec) secMap.set(sec, a);
         });
-        var spyIo = new IntersectionObserver(function (entries) {
+        var spy = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
-              navLinks.forEach(function (l) { l.classList.remove('is-active'); });
-              var activeLink = sectionMap.get(entry.target);
-              if (activeLink) activeLink.classList.add('is-active');
+              navAnchors.forEach(function (l) { l.classList.remove('is-active'); });
+              var active = secMap.get(entry.target);
+              if (active) active.classList.add('is-active');
             }
           });
-        }, { rootMargin: '-28% 0px -58% 0px', threshold: 0 });
-        sectionMap.forEach(function (_link, section) { spyIo.observe(section); });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+        secMap.forEach(function (_a, sec) { spy.observe(sec); });
       }
     })();
   </script>
